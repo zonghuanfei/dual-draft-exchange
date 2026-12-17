@@ -1,0 +1,20 @@
+[
+  {
+    "n": 3,
+    "patterns": 20,
+    "max_dim": 1,
+    "bidirected_path_dim": 2
+  },
+  {
+    "n": 4,
+    "patterns": 792,
+    "max_dim": 2,
+    "bidirected_path_dim": 3
+  },
+  {
+    "n": 5,
+    "patterns": 77520,
+    "max_dim": 3,
+    "bidirected_path_dim": 4
+  }
+]

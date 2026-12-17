@@ -1,5 +1,13 @@
 # Changes
 
+## v0.3.0 — Stationary ranks and paired timing
+
+- Extend the tight support bound to common stationary rank kernels for n ≥ 3 under the stated correction rule.
+- Add two rank-change objectives, exact-solver controls, a GPU comparison, and frozen numerical inputs.
+- Separate terminal ratios from saturation handling in matched full decode and locked-tree measurements.
+- Repeat both 480-prompt comparisons with balanced timing order and an additional seed. Keep earlier experiments distinct.
+- Preserve the public reference API and MIT license.
+
 ## v0.2.0 — Sparse exchange, tight edge count and sort-free verification
 
 The original two-token construction now comes with a matching worst-case edge bound in the specified symmetric rank class and a sufficient test that skips sorting on eligible prefixes. Terminal-only switching leaves expected tree yield unchanged when earlier levels are fixed.

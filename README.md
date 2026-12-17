@@ -1,6 +1,6 @@
 # Sparse rank exchange and sort-free verification for two distinct draft tokens
 
-**Huanfei Zong (宗焕斐)** · Version 0.2.0 · [Changes](CHANGELOG.md)
+**Huanfei Zong (宗焕斐)** · Version 0.3.0 · [Changes](CHANGELOG.md)
 
 [中文技术报告 v0.1.0 · PDF](docs/technical-note-zh.pdf) · [中文说明](docs/README.zh.md) · [Method and proof](docs/method.md) · [Benchmarks](benchmarks/README.md) · [MIT license](LICENSE)
 
@@ -13,8 +13,21 @@ In the example the pairs AB, AC and BC are equally likely. Always taking the hig
 ## Three questions behind the verifier
 
 1. **How should the verifier split probability between the proposals?** [Sparse rank exchange](docs/method.md) turns the optimum for a product-weight distinct pair into conditional probabilities. The [reference](dual_draft/exchange.py) explicitly accounts for the probability of repeated draws.
-2. **How sparse can this construction be?** A queue needs at most *n* − 1 undirected exchange edges. A [matching lower bound](docs/certificate.md) for *n* ≥ 4 holds within the stated symmetric, independent-rank class with winner-only correction.
+2. **How sparse can this construction be?** A queue needs at most *n* − 1 undirected exchange edges. The [stationary-kernel bound](docs/stationary.md) is tight for *n* ≥ 3 even if the rank transition is asymmetric. The two draws must be independent given identity, with winner-only acceptance and independent residual correction.
 3. **Which prefixes can skip sorting?** A [sufficient test](dual_draft/certificate.py) separates saturated tokens and checks the two largest remaining demand-to-capacity ratios. Terminal-only switching preserves expected yield with the upper layers fixed. Use [the CUDA implementation](benchmarks/v2/certificate.cuh) for the top-32 variant.
+
+## New in v0.3.0
+
+[Extended proof](docs/stationary.md) · [Replication guide](benchmarks/v3/README.md) · [Paired counters](results/v3/) · [Recompute](results/recompute_v3.py)
+
+With the same product-pair law, direct matching and projection followed by matching attain the same one-step hit rate. Across 1,920 saved model-prefix pairs they use 13.26 and 28.20 exchange edges on average. In our CUDA benchmark direct matching took 16.65–27.95% less solver time across five batch sizes. This includes the cost of the projection step in the baseline.
+
+| Model | Original yield gain vs UniVer | Four-seed yield gain | Four-seed throughput gain | Terminal replay time reduction vs pruning |
+|---|---:|---:|---:|---:|
+| SmolLM2 | +2.28% | +2.27% | +1.28% | 11.59% |
+| Qwen2.5 | +1.21% | +1.21% | +1.61% | 15.07% |
+
+Each 480-prompt follow-up repeats the three original seeds and adds one seed on the same prompts. Timing depends on order. The 72-prompt terminal-only test is a separate ablation. Its full decode throughput relative to pruning was −0.81% and −2.40%, respectively, across two timing passes. The rows below retain the earlier measurements.
 
 | Matched comparison | Before | After | Relative change |
 |---|---:|---:|---:|
@@ -23,7 +36,7 @@ In the example the pairs AB, AC and BC are equally likely. Always taking the hig
 | Qwen2.5, exchange off / on with identical proposal law | 3.3464 | 3.4696 | +3.68% |
 | Qwen2.5, verifier and state write, µs/batch, pruning / terminal test | 88.38 | 74.13 | −16.12% |
 
-The 16.12% reduction concerns a same-tree replay. A separate 72-prompt decoding experiment recorded +2.22% throughput over pruning alone. The [measurement guide](docs/evaluation.md) separates this comparison from complete model runs, engine changes and seed variation. The [GPU instructions](benchmarks/v2/README.md) describe the extensions.
+The 16.12% reduction is the historical v0.2.0 same-tree measurement. A separate 72-prompt decoding experiment recorded +2.22% throughput over pruning alone. The [measurement guide](docs/evaluation.md) separates this comparison from complete model runs, engine changes and seed variation. The [GPU instructions](benchmarks/v2/README.md) describe the extensions.
 
 ## Try it locally
 
@@ -35,9 +48,10 @@ python -m unittest discover -s tests -v
 python results/recompute.py
 python -m examples.certificates
 python results/recompute_v2.py
+python results/recompute_v3.py
 ```
 
-The first command prints exact three-token probabilities. The second checks finite cases against all subsets and tests sampling. The third recomputes reported aggregate rates from per-batch timing and per-prompt token counts. The last two commands show the three routing outcomes and zero reach, then rebuild the extended comparisons. None downloads a model.
+The first command prints exact three-token probabilities. The second checks finite cases against all subsets and tests sampling. The third recomputes reported aggregate rates from per-batch timing and per-prompt token counts. The fourth command shows certificate outcomes and zero reach. The final two commands rebuild the v2 and v3 comparisons. None downloads a model.
 
 ```python
 from random import Random

@@ -18,3 +18,9 @@ benchmarks/stable.cu
 .env
 benchmarks/v2/route.cu
 benchmarks/v2/qfuse.cu
+
+/node_reference.npz
+/solver_checks.csv
+/shift_checks.csv
+/support.json
+/cpu_times.csv
