@@ -1,0 +1,338 @@
+{
+ "sens_3_10": {
+  "greedy": {
+   "nodes": 168,
+   "rounds": 24,
+   "max_error": 6.279698983036042e-16
+  },
+  "hybrid_raw": {
+   "nodes": 168,
+   "rounds": 24,
+   "max_error": 2.707833957060757e-13
+  },
+  "ours_raw": {
+   "nodes": 168,
+   "rounds": 24,
+   "max_error": 2.6104597372351556e-12
+  },
+  "no_swap_tree": {
+   "nodes": 168,
+   "rounds": 24,
+   "max_error": 4.8618886694384855e-12
+  },
+  "no_swap": {
+   "nodes": 168,
+   "rounds": 24,
+   "max_error": 2.701971979490736e-11
+  },
+  "hybrid": {
+   "nodes": 168,
+   "rounds": 24,
+   "max_error": 3.4925395908658174e-12
+  },
+  "univer": {
+   "nodes": 168,
+   "rounds": 24,
+   "max_error": 3.3306690738754696e-16
+  },
+  "ours": {
+   "nodes": 168,
+   "rounds": 24,
+   "max_error": 3.842370865925204e-11
+  }
+ },
+ "sens_2_10": {
+  "greedy": {
+   "nodes": 72,
+   "rounds": 24,
+   "max_error": 4.2285324682945005e-16
+  },
+  "univer": {
+   "nodes": 72,
+   "rounds": 24,
+   "max_error": 2.220446049250313e-16
+  },
+  "ours": {
+   "nodes": 72,
+   "rounds": 24,
+   "max_error": 2.634403806212049e-11
+  },
+  "hybrid": {
+   "nodes": 72,
+   "rounds": 24,
+   "max_error": 1.5850432077968435e-11
+  }
+ },
+ "sens_4_10": {
+  "hybrid": {
+   "nodes": 360,
+   "rounds": 24,
+   "max_error": 1.2178702490928117e-11
+  },
+  "ours": {
+   "nodes": 360,
+   "rounds": 24,
+   "max_error": 2.4980018054066022e-14
+  },
+  "greedy": {
+   "nodes": 360,
+   "rounds": 24,
+   "max_error": 3.3306690738754696e-16
+  },
+  "univer": {
+   "nodes": 360,
+   "rounds": 24,
+   "max_error": 3.3306690738754696e-16
+  }
+ },
+ "sens_5_10": {
+  "hybrid": {
+   "nodes": 744,
+   "rounds": 24,
+   "max_error": 6.001155128387836e-11
+  },
+  "ours": {
+   "nodes": 744,
+   "rounds": 24,
+   "max_error": 5.162537064506978e-14
+  },
+  "greedy": {
+   "nodes": 744,
+   "rounds": 24,
+   "max_error": 3.3306690738754696e-16
+  },
+  "univer": {
+   "nodes": 744,
+   "rounds": 24,
+   "max_error": 2.835391968956935e-16
+  }
+ },
+ "sens_5_6": {
+  "greedy": {
+   "nodes": 744,
+   "rounds": 24,
+   "max_error": 4.440892098500626e-16
+  },
+  "ours": {
+   "nodes": 744,
+   "rounds": 24,
+   "max_error": 1.397602034103329e-10
+  },
+  "hybrid": {
+   "nodes": 744,
+   "rounds": 24,
+   "max_error": 1.3705392376550662e-10
+  },
+  "univer": {
+   "nodes": 744,
+   "rounds": 24,
+   "max_error": 4.468823009936337e-16
+  }
+ },
+ "sens_5_3": {
+  "univer": {
+   "nodes": 744,
+   "rounds": 24,
+   "max_error": 4.440892098500626e-16
+  },
+  "greedy": {
+   "nodes": 744,
+   "rounds": 24,
+   "max_error": 4.4000314938228747e-16
+  },
+  "hybrid": {
+   "nodes": 744,
+   "rounds": 24,
+   "max_error": 9.488608696504863e-10
+  },
+  "ours": {
+   "nodes": 744,
+   "rounds": 24,
+   "max_error": 9.488608696504863e-10
+  }
+ },
+ "spec": {
+  "hybrid": {
+   "nodes": 224,
+   "rounds": 32,
+   "max_error": 1.0348999435194628e-10
+  },
+  "greedy": {
+   "nodes": 224,
+   "rounds": 32,
+   "max_error": 4.0245584642661925e-16
+  },
+  "ours": {
+   "nodes": 224,
+   "rounds": 32,
+   "max_error": 8.053369082716699e-11
+  },
+  "univer": {
+   "nodes": 224,
+   "rounds": 32,
+   "max_error": 4.440892098500626e-16
+  },
+  "traversal": {
+   "nodes": 224,
+   "rounds": 32,
+   "max_error": 5.551115123125783e-16
+  },
+  "rrsw": {
+   "nodes": 224,
+   "rounds": 32,
+   "max_error": 3.157196726277789e-16
+  }
+ },
+ "repeat": {
+  "univer": {
+   "nodes": 224,
+   "rounds": 32,
+   "max_error": 4.440892098500626e-16
+  },
+  "tail": {
+   "nodes": 224,
+   "rounds": 32,
+   "max_error": 2.4980462143275872e-11
+  },
+  "gate": {
+   "nodes": 224,
+   "rounds": 32,
+   "max_error": 1.6653345369377348e-15
+  },
+  "hybrid": {
+   "nodes": 224,
+   "rounds": 32,
+   "max_error": 2.4980462143275872e-11
+  },
+  "hybrid_raw": {
+   "nodes": 224,
+   "rounds": 32,
+   "max_error": 2.8754776337791554e-14
+  }
+ },
+ "newmath": {
+  "univer": {
+   "nodes": 224,
+   "rounds": 32,
+   "max_error": 3.3306690738754696e-16
+  },
+  "tail": {
+   "nodes": 224,
+   "rounds": 32,
+   "max_error": 3.4311331553738e-11
+  },
+  "gate": {
+   "nodes": 224,
+   "rounds": 32,
+   "max_error": 1.887379141862766e-15
+  },
+  "hybrid": {
+   "nodes": 224,
+   "rounds": 32,
+   "max_error": 3.4311331553738e-11
+  },
+  "hybrid_raw": {
+   "nodes": 224,
+   "rounds": 32,
+   "max_error": 1.0058620603103918e-13
+  }
+ },
+ "low": {
+  "tail": {
+   "nodes": 744,
+   "rounds": 24,
+   "max_error": 2.5080044601251314e-10
+  },
+  "univer": {
+   "nodes": 744,
+   "rounds": 24,
+   "max_error": 4.440892098500626e-16
+  },
+  "hybrid": {
+   "nodes": 744,
+   "rounds": 24,
+   "max_error": 1.2555249748791391e-10
+  }
+ },
+ "hold": {
+  "univer": {
+   "nodes": 744,
+   "rounds": 24,
+   "max_error": 4.947375449311335e-16
+  },
+  "hybrid_raw": {
+   "nodes": 744,
+   "rounds": 24,
+   "max_error": 1.582418457980737e-10
+  },
+  "gate": {
+   "nodes": 744,
+   "rounds": 24,
+   "max_error": 1.7763568394002505e-15
+  },
+  "hybrid": {
+   "nodes": 744,
+   "rounds": 24,
+   "max_error": 1.9684265328834272e-10
+  },
+  "tail": {
+   "nodes": 744,
+   "rounds": 24,
+   "max_error": 1.1746303929527357e-10
+  }
+ },
+ "ablate": {
+  "hybrid": {
+   "nodes": 168,
+   "rounds": 24,
+   "max_error": 1.0289291640930287e-10
+  },
+  "hybrid_raw": {
+   "nodes": 168,
+   "rounds": 24,
+   "max_error": 1.850332685465403e-12
+  },
+  "tail": {
+   "nodes": 168,
+   "rounds": 24,
+   "max_error": 4.0752623498008234e-11
+  },
+  "gate": {
+   "nodes": 168,
+   "rounds": 24,
+   "max_error": 3.1307648907573967e-15
+  },
+  "no_swap_tree": {
+   "nodes": 168,
+   "rounds": 24,
+   "max_error": 6.259248674922446e-11
+  },
+  "univer": {
+   "nodes": 168,
+   "rounds": 24,
+   "max_error": 3.3306690738754696e-16
+  }
+ },
+ "swap_target": {
+  "univer": {
+   "nodes": 168,
+   "rounds": 24,
+   "max_error": 3.3306690738754696e-16
+  },
+  "no_swap_tree": {
+   "nodes": 168,
+   "rounds": 24,
+   "max_error": 2.3065216403495015e-11
+  },
+  "hybrid": {
+   "nodes": 168,
+   "rounds": 24,
+   "max_error": 1.523050574547824e-10
+  },
+  "greedy": {
+   "nodes": 168,
+   "rounds": 24,
+   "max_error": 3.0531133177191805e-16
+  }
+ }
+}

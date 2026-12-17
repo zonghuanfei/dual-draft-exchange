@@ -1,0 +1,46 @@
+{
+ "dss": {
+  "url": "https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/layers/tilelang_ops/cuda/random_sampling.py",
+  "sha": "4c55cbe87b03de199d0173f738108bf785cfed1c"
+ },
+ "dsr": {
+  "url": "https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/layers/tilelang_ops/random_sampling.py",
+  "sha": "0d150d6ec9e086f934bae379a6104825a1c836d2"
+ },
+ "dse": {
+  "url": "https://github.com/deepseek-ai/DeepSpec/blob/005e03b81cec38b7da6399833d609ee89a2587f2/deepspec/eval/base_evaluator.py",
+  "sha": "50050527967f6505437ab7a8535bdee295b78789"
+ },
+ "dspec": {
+  "url": "https://github.com/deepseek-ai/DeepSpec/blob/005e03b81cec38b7da6399833d609ee89a2587f2/README.md",
+  "sha": "183501d8c6af4d06774d089853c6dc065f303b84"
+ },
+ "sgc": {
+  "url": "https://github.com/sgl-project/sglang/blob/b5a62454c03257e880a61107b6ae2df280e4cc89/python/sglang/kernels/jit/include/sgl_kernel/speculative/sampling.cuh",
+  "sha": "0c3a4bd51f222eb37e52b107e9ab42fabef7f195"
+ },
+ "vllms": {
+  "url": "https://github.com/vllm-project/vllm/blob/da61df22d822ac5e9fd3acbf068bcbf783ecacee/vllm/v1/worker/gpu/spec_decode/rejection_sampler_utils.py",
+  "sha": "c9be95e74a4d4c162db4c9755a9f88101f33746b"
+ },
+ "nvdyn": {
+  "url": "https://github.com/NVIDIA/TensorRT-LLM/blob/1da0da08119020bf77895d1d75c191941e43dba5/tensorrt_llm/_torch/speculative/eagle3_dynamic_tree.py",
+  "sha": "d157b38023856c1e1872353605c521f7a4f1e267"
+ },
+ "nvc": {
+  "url": "https://github.com/NVIDIA/TensorRT-LLM/blob/1da0da08119020bf77895d1d75c191941e43dba5/cpp/tensorrt_llm/kernels/speculativeDecoding/dynamicTreeKernels.cu",
+  "sha": "244571e1b1363dbd0ce58e2e43bb3171c0f959d1"
+ },
+ "vllm": {
+  "url": "https://github.com/vllm-project/vllm/blob/da61df22d822ac5e9fd3acbf068bcbf783ecacee/vllm/v1/worker/gpu/spec_decode/rejection_sampler.py",
+  "sha": "eab6f72550b92f0af6557b54d040087971f66089"
+ },
+ "dsf": {
+  "url": "https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/layers/tilelang_ops/fused_sample.py",
+  "sha": "ea3d3cc960b7bac7182e95cadfdbb78421db4708"
+ },
+ "dsmodel": {
+  "url": "https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/models/deepseek.py",
+  "sha": "3935beea615d3754b96f89be541e27ac8c51ecd4"
+ }
+}
