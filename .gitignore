@@ -16,3 +16,5 @@ benchmarks/stable.cu
 *.bin
 *.gguf
 .env
+benchmarks/v2/route.cu
+benchmarks/v2/qfuse.cu

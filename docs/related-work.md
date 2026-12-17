@@ -2,6 +2,12 @@
 
 The object under study is a pair of **different tokens at the same prefix**, drawn with probability proportional to a product of weights. We give a concrete implementation that augments the target by the diagonal mass, balances a ranked winner distribution with sparse reversible exchanges, removes the diagonal and then calibrates acceptance. [Method and proof](method.md) describes the exact scope. Version 0.1.0 documents the derivation and experiments by Huanfei Zong. It makes no universal priority claim.
 
+## What v0.2.0 adds
+
+The [edge bound and certificate](certificate.md) concern the symmetric temporary-rank verifier and a sufficient test for a product-weight pair. Prior work already supplies optimality bounds, correction by a residual distribution, and conditional reach across prefixes. The edge lower bound depends on the independent rank and winner-only correction assumptions. The test combines a saturated set with a check of the two largest remaining ratios, then falls back to exchange. Its terminal guarantee fixes all upper-level choices. Inverse weighting, pruning unreachable nodes and choosing among multiple policies are not claimed as independent discoveries.
+
+We use [shared model-forward optimizations](evaluation.md) for both verification methods and document precedents in SGLang, FlashInfer and PyTorch. Their implementation speedups are accounted for separately.
+
 ## Closest prior results
 
 | Work | Relevant overlap and boundary |

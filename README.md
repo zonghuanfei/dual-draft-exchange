@@ -1,14 +1,29 @@
-# Sparse rank exchange for two distinct draft tokens
+# Sparse rank exchange and sort-free verification for two distinct draft tokens
 
-**Huanfei Zong (宗焕斐)** · Technical note 01 · 17 December 2026 · Version 0.1.0
+**Huanfei Zong (宗焕斐)** · Version 0.2.0 · [Changes](CHANGELOG.md)
 
-[中文技术报告 · PDF](docs/technical-note-zh.pdf) · [中文说明](docs/README.zh.md) · [Method and proof](docs/method.md) · [Benchmarks](benchmarks/README.md) · [MIT license](LICENSE)
+[中文技术报告 v0.1.0 · PDF](docs/technical-note-zh.pdf) · [中文说明](docs/README.zh.md) · [Method and proof](docs/method.md) · [Benchmarks](benchmarks/README.md) · [MIT license](LICENSE)
 
 A small model proposes two different next tokens. How often can we keep one of them while sampling from the target model's distribution? This repository implements a direct solution for a particular distribution over candidate pairs. It also tests the solution inside a binary speculative decoder.
 
-![An exactly enumerable three-token example. Both methods output the same distribution. Rank exchange raises the probability of reusing a draft from five sixths to one.](docs/pair.svg)
+![An exactly enumerable three-token example. Both methods output the same distribution. Rank exchange raises the probability of reusing a draft from five sixths to one.](docs/figures/Fig1_rank_en.svg)
 
 In the example the pairs AB, AC and BC are equally likely. Always taking the higher-ranked token initially leaves A without a win. Correcting the output law can then put A back on a trial where the proposals were B and C. Randomizing the ranks prevents that miss. The example is small enough to enumerate by hand. A uniform tie-breaking rule also solves this particular example.
+
+## Three questions behind the verifier
+
+1. **How should the verifier split probability between the proposals?** [Sparse rank exchange](docs/method.md) turns the optimum for a product-weight distinct pair into conditional probabilities. The [reference](dual_draft/exchange.py) explicitly accounts for the probability of repeated draws.
+2. **How sparse can this construction be?** A queue needs at most *n* − 1 undirected exchange edges. A [matching lower bound](docs/certificate.md) for *n* ≥ 4 holds within the stated symmetric, independent-rank class with winner-only correction.
+3. **Which prefixes can skip sorting?** A [sufficient test](dual_draft/certificate.py) separates saturated tokens and checks the two largest remaining demand-to-capacity ratios. Terminal-only switching preserves expected yield with the upper layers fixed. Use [the CUDA implementation](benchmarks/v2/certificate.cuh) for the top-32 variant.
+
+| Matched comparison | Before | After | Relative change |
+|---|---:|---:|---:|
+| SmolLM2, tokens per cycle vs UniVer, 480 prompts | 2.9824 | 3.0504 | +2.28% |
+| Qwen2.5, tokens per cycle vs UniVer, 480 prompts | 3.4283 | 3.4696 | +1.21% |
+| Qwen2.5, exchange off / on with identical proposal law | 3.3464 | 3.4696 | +3.68% |
+| Qwen2.5, verifier and state write, µs/batch, pruning / terminal test | 88.38 | 74.13 | −16.12% |
+
+The 16.12% reduction concerns a same-tree replay. A separate 72-prompt decoding experiment recorded +2.22% throughput over pruning alone. The [measurement guide](docs/evaluation.md) separates this comparison from complete model runs, engine changes and seed variation. The [GPU instructions](benchmarks/v2/README.md) describe the extensions.
 
 ## Try it locally
 
@@ -18,9 +33,11 @@ The reference needs Python 3.10 or newer and uses only the standard library. Fro
 python -m examples.three_tokens
 python -m unittest discover -s tests -v
 python results/recompute.py
+python -m examples.certificates
+python results/recompute_v2.py
 ```
 
-The first command prints exact three-token probabilities. The second checks finite cases against all subsets and tests sampling. The third recomputes reported aggregate rates from per-batch timing and per-prompt token counts. None downloads a model.
+The first command prints exact three-token probabilities. The second checks finite cases against all subsets and tests sampling. The third recomputes reported aggregate rates from per-batch timing and per-prompt token counts. The last two commands show the three routing outcomes and zero reach, then rebuild the extended comparisons. None downloads a model.
 
 ```python
 from random import Random
@@ -37,7 +54,7 @@ print((a, b), token, plan.optimum)
 
 The reference uses local token indices. Map both models to a common vocabulary first. Supply positive proposal weights on the draft support and append any other target masses at the end. The final entry returned by `plan.conditional(a, b)` is a virtual parent rejection. Its mass is zero at the root. For a tree, consult the [conditional rule](docs/method.md).
 
-## Measurements
+## Original SmolLM2 experiment
 
 The primary experiment used SmolLM2-135M and SmolLM2-1.7B on an RTX 4070 Laptop. It covers the first prompt of each of 480 Spec-Bench items, three seeds, 16 verification cycles per request, temperature 1 and a full binary tree of depth 3. Each model used a separately normalized top-32 distribution. All verifiers were implemented in the same local backend.
 
@@ -69,6 +86,6 @@ The output law is preserved in exact arithmetic for the chosen target distributi
 
 ## Attribution
 
-This release documents the diagonal-mass reduction, sparse symmetric rank construction, post-conditioning correction and GPU experiments implemented here. The acceptance bound, conditional Poisson sampling and the UniVer framework have prior literature. [Related work](docs/related-work.md) separates these contributions. This is a preliminary technical report. The repository establishes what is released under this version, without asserting priority over all equivalent constructions.
+The contributions documented here are the conditional construction, the tight edge result in the specified class and the sufficient test with a terminal-layer guarantee. Shared backend tuning is reported as engineering. The four-page PDF and Typst source capture the original v0.1.0 note. The acceptance bound, conditional Poisson sampling and the UniVer framework have prior literature. [Related work](docs/related-work.md) separates these contributions. This is a preliminary technical report. The repository establishes what is released under this version, without asserting priority over all equivalent constructions.
 
 Source code is available under the [MIT license](LICENSE). Upstream datasets, model checkpoints and third-party libraries retain their own terms. See [CITATION.cff](CITATION.cff) for citation metadata.

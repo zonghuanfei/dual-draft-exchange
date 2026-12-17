@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 416" width="168mm" height="72.8mm" role="img" aria-labelledby="name">
+<title id="name">路径深度与新增词元的来源</title>
+<rect x="0" y="0" width="960" height="416" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="18" y="30" text-anchor="start" font-family="Microsoft YaHei" font-size="19" font-weight="bold" font-style="normal" fill="#19273E">一次完整接受的路径</text>
+<text x="466" y="30" text-anchor="start" font-family="Microsoft YaHei" font-size="19" font-weight="bold" font-style="normal" fill="#19273E">各层新增的通过次数</text>
+<path d="M18 47 L943 47" fill="none" stroke="#19273E" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="binary-tree">
+<path d="M219 87 L121 161" fill="none" stroke="#AAB6C7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M219 87 L317 161" fill="none" stroke="#245396" stroke-width="4.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M121 161 L72 235" fill="none" stroke="#AAB6C7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M121 161 L170 235" fill="none" stroke="#AAB6C7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M317 161 L268 235" fill="none" stroke="#245396" stroke-width="4.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M317 161 L366 235" fill="none" stroke="#AAB6C7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M72 235 L47.5 309" fill="none" stroke="#AAB6C7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M72 235 L96.5 309" fill="none" stroke="#AAB6C7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M170 235 L145.5 309" fill="none" stroke="#AAB6C7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M170 235 L194.5 309" fill="none" stroke="#AAB6C7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M268 235 L243.5 309" fill="none" stroke="#AAB6C7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M268 235 L292.5 309" fill="none" stroke="#245396" stroke-width="4.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M366 235 L341.5 309" fill="none" stroke="#AAB6C7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M366 235 L390.5 309" fill="none" stroke="#AAB6C7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="199" y="73" width="40" height="28" rx="4" fill="#19273E" stroke="#19273E" stroke-width="1"/>
+<text x="219" y="93" text-anchor="middle" font-family="Times New Roman" font-size="21" font-weight="normal" font-style="italic" fill="#FFFFFF">x</text>
+<circle cx="121" cy="161" r="9.4" fill="#FFFFFF" stroke="#93A1B5" stroke-width="2.1"/>
+<circle cx="317" cy="161" r="14.2" fill="#245396" stroke="#245396" stroke-width="1.8"/>
+<text x="317" y="166.112" text-anchor="middle" font-family="Arial" font-size="15.336" font-weight="bold" font-style="normal" fill="#FFFFFF">A</text>
+<circle cx="72" cy="235" r="9.4" fill="#FFFFFF" stroke="#93A1B5" stroke-width="2.1"/>
+<circle cx="170" cy="235" r="9.4" fill="#FFFFFF" stroke="#93A1B5" stroke-width="2.1"/>
+<circle cx="268" cy="235" r="14.2" fill="#245396" stroke="#245396" stroke-width="1.8"/>
+<text x="268" y="240.112" text-anchor="middle" font-family="Arial" font-size="15.336" font-weight="bold" font-style="normal" fill="#FFFFFF">B</text>
+<circle cx="366" cy="235" r="9.4" fill="#FFFFFF" stroke="#93A1B5" stroke-width="2.1"/>
+<circle cx="47.5" cy="309" r="9.4" fill="#FFFFFF" stroke="#93A1B5" stroke-width="2.1"/>
+<circle cx="96.5" cy="309" r="9.4" fill="#FFFFFF" stroke="#93A1B5" stroke-width="2.1"/>
+<circle cx="145.5" cy="309" r="9.4" fill="#FFFFFF" stroke="#93A1B5" stroke-width="2.1"/>
+<circle cx="194.5" cy="309" r="9.4" fill="#FFFFFF" stroke="#93A1B5" stroke-width="2.1"/>
+<circle cx="243.5" cy="309" r="9.4" fill="#FFFFFF" stroke="#93A1B5" stroke-width="2.1"/>
+<circle cx="292.5" cy="309" r="14.2" fill="#245396" stroke="#245396" stroke-width="1.8"/>
+<text x="292.5" y="314.112" text-anchor="middle" font-family="Arial" font-size="15.336" font-weight="bold" font-style="normal" fill="#FFFFFF">C</text>
+<circle cx="341.5" cy="309" r="9.4" fill="#FFFFFF" stroke="#93A1B5" stroke-width="2.1"/>
+<circle cx="390.5" cy="309" r="9.4" fill="#FFFFFF" stroke="#93A1B5" stroke-width="2.1"/>
+<path d="M292.5 326 L292.5 343" fill="none" stroke="#A94717" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="292.5,350 296.5,342 288.5,342" fill="#A94717" stroke="none" stroke-width="1"/>
+<circle cx="292.5" cy="369" r="14.2" fill="#FFFFFF" stroke="#A94717" stroke-width="1.8"/>
+<text x="292.5" y="374.112" text-anchor="middle" font-family="Arial" font-size="15.336" font-weight="bold" font-style="normal" fill="#A94717">D</text>
+<text x="265.5" y="375" text-anchor="end" font-family="Microsoft YaHei" font-size="16" font-weight="bold" font-style="normal" fill="#A94717">目标模型额外生成</text>
+<path d="M431 63 L431 398" fill="none" stroke="#CDD4DF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="per-level">
+<text x="505" y="90" text-anchor="middle" font-family="Microsoft YaHei" font-size="16" font-weight="bold" font-style="normal" fill="#4F5D72">深度</text>
+<text x="596" y="90" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold" font-style="normal" fill="#4F5D72">UniVer</text>
+<text x="702" y="90" text-anchor="middle" font-family="Microsoft YaHei" font-size="16" font-weight="bold" font-style="normal" fill="#4F5D72">跨层交换</text>
+<text x="851" y="90" text-anchor="middle" font-family="Microsoft YaHei" font-size="16" font-weight="bold" font-style="normal" fill="#4F5D72">净增词元</text>
+<path d="M465 124 L941 124" fill="none" stroke="#E0E5ED" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M465 198 L941 198" fill="none" stroke="#E0E5ED" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="505" y="167" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" font-style="normal" fill="#19273E">1</text>
+<text x="596" y="167" text-anchor="middle" font-family="Arial" font-size="17.5" font-weight="normal" font-style="normal" fill="#4F5D72">18,169</text>
+<text x="702" y="167" text-anchor="middle" font-family="Arial" font-size="17.5" font-weight="bold" font-style="normal" fill="#19273E">18,562</text>
+<rect x="762" y="150" width="71.526" height="22" rx="0" fill="#788A9F" stroke="none" stroke-width="1"/>
+<text x="842.526" y="167" text-anchor="start" font-family="Arial" font-size="17" font-weight="bold" font-style="normal" fill="#465D7A">+393</text>
+<path d="M465 272 L941 272" fill="none" stroke="#E0E5ED" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="505" y="241" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" font-style="normal" fill="#19273E">2</text>
+<text x="596" y="241" text-anchor="middle" font-family="Arial" font-size="17.5" font-weight="normal" font-style="normal" fill="#4F5D72">14,918</text>
+<text x="702" y="241" text-anchor="middle" font-family="Arial" font-size="17.5" font-weight="bold" font-style="normal" fill="#19273E">15,462</text>
+<rect x="762" y="224" width="99.008" height="22" rx="0" fill="#245396" stroke="none" stroke-width="1"/>
+<text x="870.008" y="241" text-anchor="start" font-family="Arial" font-size="17" font-weight="bold" font-style="normal" fill="#245396">+544</text>
+<path d="M465 346 L941 346" fill="none" stroke="#E0E5ED" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="505" y="315" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" font-style="normal" fill="#19273E">3</text>
+<text x="596" y="315" text-anchor="middle" font-family="Arial" font-size="17.5" font-weight="normal" font-style="normal" fill="#4F5D72">12,588</text>
+<text x="702" y="315" text-anchor="middle" font-family="Arial" font-size="17.5" font-weight="bold" font-style="normal" fill="#19273E">13,217</text>
+<rect x="762" y="298" width="114.478" height="22" rx="0" fill="#245396" stroke="none" stroke-width="1"/>
+<text x="885.478" y="315" text-anchor="start" font-family="Arial" font-size="17" font-weight="bold" font-style="normal" fill="#245396">+629</text>
+<path d="M762 134 L762 335" fill="none" stroke="#19273E" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="468" y="383" text-anchor="start" font-family="Microsoft YaHei" font-size="17" font-weight="bold" font-style="normal" fill="#19273E">第 2、3 层合计</text>
+<text x="739" y="383" text-anchor="middle" font-family="Arial" font-size="19" font-weight="normal" font-style="normal" fill="#19273E">1,173 / 1,566</text>
+<text x="936" y="384" text-anchor="end" font-family="Arial" font-size="22" font-weight="bold" font-style="normal" fill="#245396">74.9%</text>
+</g>
+</svg>

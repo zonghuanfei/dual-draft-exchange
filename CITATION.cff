@@ -5,7 +5,8 @@ type: software
 authors:
   - family-names: "Zong"
     given-names: "Huanfei"
-version: "0.1.0"
+version: "0.2.0"
+repository-code: "https://github.com/zonghuanfei/dual-draft-exchange"
 license: MIT
 keywords:
   - speculative decoding

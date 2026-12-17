@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 456" width="168mm" height="79.8mm" role="img" aria-labelledby="name">
+<title id="name">Per-cycle token gains on six tasks</title>
+<rect x="0" y="0" width="960" height="456" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<g id="axes">
+<text x="22" y="30" text-anchor="start" font-family="Arial" font-size="18" font-weight="bold" font-style="normal" fill="#19273E">Task</text>
+<text x="427" y="30" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" font-style="normal" fill="#19273E">Change in tokens per cycle vs. UniVer</text>
+<text x="805" y="30" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold" font-style="normal" fill="#19273E">UniVer</text>
+<text x="902" y="30" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold" font-style="normal" fill="#19273E">Exchange</text>
+<path d="M18 47 L943 47" fill="none" stroke="#19273E" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="17" y="331" width="926" height="44" rx="0" fill="#F0EEF8" stroke="none" stroke-width="1"/>
+<path d="M144 59 L144 375" fill="none" stroke="#E0E5ED" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 4"/>
+<text x="144" y="400" text-anchor="middle" font-family="Arial" font-size="16" font-weight="normal" font-style="normal" fill="#4F5D72">−4%</text>
+<path d="M249 59 L249 375" fill="none" stroke="#E0E5ED" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 4"/>
+<text x="249" y="400" text-anchor="middle" font-family="Arial" font-size="16" font-weight="normal" font-style="normal" fill="#4F5D72">−2%</text>
+<path d="M354 59 L354 375" fill="none" stroke="#4F5D72" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="354" y="400" text-anchor="middle" font-family="Arial" font-size="16" font-weight="normal" font-style="normal" fill="#4F5D72">0</text>
+<path d="M459 59 L459 375" fill="none" stroke="#E0E5ED" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 4"/>
+<text x="459" y="400" text-anchor="middle" font-family="Arial" font-size="16" font-weight="normal" font-style="normal" fill="#4F5D72">+2%</text>
+<path d="M564 59 L564 375" fill="none" stroke="#E0E5ED" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 4"/>
+<text x="564" y="400" text-anchor="middle" font-family="Arial" font-size="16" font-weight="normal" font-style="normal" fill="#4F5D72">+4%</text>
+<path d="M740 60 L740 375" fill="none" stroke="#CDD4DF" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M19 102 L941 102" fill="none" stroke="#E8EAF0" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M19 147 L941 147" fill="none" stroke="#E8EAF0" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M19 192 L941 192" fill="none" stroke="#E8EAF0" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M19 237 L941 237" fill="none" stroke="#E8EAF0" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M19 282 L941 282" fill="none" stroke="#E8EAF0" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="task-MT">
+<text x="24" y="86" text-anchor="start" font-family="Arial" font-size="17.5" font-weight="normal" font-style="normal" fill="#19273E">Dialogue</text>
+<path d="M354 80 L531.796 80" fill="none" stroke="#51418E" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="422.25" cy="67" r="4.8" fill="#FFFFFF" stroke="#596780" stroke-width="1.75"/>
+<rect x="580.6" y="75.6" width="8.8" height="8.8" rx="0" fill="#FFFFFF" stroke="#596780" stroke-width="1.65"/>
+<polygon points="587.885,88 582.635,97.5 593.135,97.5" fill="#FFFFFF" stroke="#596780" stroke-width="1.6"/>
+<polygon points="524.196,80 531.796,72.4 539.396,80 531.796,87.6" fill="#51418E" stroke="#FFFFFF" stroke-width="1.25"/>
+<text x="718" y="86" text-anchor="end" font-family="Arial" font-size="17" font-weight="bold" font-style="normal" fill="#51418E">+3.39%</text>
+<text x="805" y="86" text-anchor="middle" font-family="Arial" font-size="16.6" font-weight="normal" font-style="normal" fill="#19273E">3.130</text>
+<text x="902" y="86" text-anchor="middle" font-family="Arial" font-size="16.6" font-weight="normal" font-style="normal" fill="#19273E">3.236</text>
+</g>
+<g id="task-Translation">
+<text x="24" y="131" text-anchor="start" font-family="Arial" font-size="17.5" font-weight="normal" font-style="normal" fill="#19273E">Translation</text>
+<path d="M354 125 L547.851 125" fill="none" stroke="#51418E" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="509.352" cy="112" r="4.8" fill="#FFFFFF" stroke="#596780" stroke-width="1.75"/>
+<rect x="625.678" y="120.6" width="8.8" height="8.8" rx="0" fill="#FFFFFF" stroke="#596780" stroke-width="1.65"/>
+<polygon points="504.675,133 499.425,142.5 509.925,142.5" fill="#FFFFFF" stroke="#596780" stroke-width="1.6"/>
+<polygon points="540.251,125 547.851,117.4 555.451,125 547.851,132.6" fill="#51418E" stroke="#FFFFFF" stroke-width="1.25"/>
+<text x="718" y="131" text-anchor="end" font-family="Arial" font-size="17" font-weight="bold" font-style="normal" fill="#51418E">+3.69%</text>
+<text x="805" y="131" text-anchor="middle" font-family="Arial" font-size="16.6" font-weight="normal" font-style="normal" fill="#19273E">2.729</text>
+<text x="902" y="131" text-anchor="middle" font-family="Arial" font-size="16.6" font-weight="normal" font-style="normal" fill="#19273E">2.830</text>
+</g>
+<g id="task-Summary">
+<text x="24" y="176" text-anchor="start" font-family="Arial" font-size="17.5" font-weight="normal" font-style="normal" fill="#19273E">Summary</text>
+<path d="M354 170 L459.181 170" fill="none" stroke="#51418E" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="572.978" cy="157" r="4.8" fill="#FFFFFF" stroke="#596780" stroke-width="1.75"/>
+<rect x="441.729" y="165.6" width="8.8" height="8.8" rx="0" fill="#FFFFFF" stroke="#596780" stroke-width="1.65"/>
+<polygon points="360.686,178 355.436,187.5 365.936,187.5" fill="#FFFFFF" stroke="#596780" stroke-width="1.6"/>
+<polygon points="451.581,170 459.181,162.4 466.781,170 459.181,177.6" fill="#51418E" stroke="#FFFFFF" stroke-width="1.25"/>
+<text x="718" y="176" text-anchor="end" font-family="Arial" font-size="17" font-weight="bold" font-style="normal" fill="#51418E">+2.00%</text>
+<text x="805" y="176" text-anchor="middle" font-family="Arial" font-size="16.6" font-weight="normal" font-style="normal" fill="#19273E">3.016</text>
+<text x="902" y="176" text-anchor="middle" font-family="Arial" font-size="16.6" font-weight="normal" font-style="normal" fill="#19273E">3.076</text>
+</g>
+<g id="task-QA">
+<text x="24" y="221" text-anchor="start" font-family="Arial" font-size="17.5" font-weight="normal" font-style="normal" fill="#19273E">QA</text>
+<path d="M354 215 L530.1 215" fill="none" stroke="#51418E" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="557.871" cy="202" r="4.8" fill="#FFFFFF" stroke="#596780" stroke-width="1.75"/>
+<rect x="584.011" y="210.6" width="8.8" height="8.8" rx="0" fill="#FFFFFF" stroke="#596780" stroke-width="1.65"/>
+<polygon points="444.632,223 439.382,232.5 449.882,232.5" fill="#FFFFFF" stroke="#596780" stroke-width="1.6"/>
+<polygon points="522.5,215 530.1,207.4 537.7,215 530.1,222.6" fill="#51418E" stroke="#FFFFFF" stroke-width="1.25"/>
+<text x="718" y="221" text-anchor="end" font-family="Arial" font-size="17" font-weight="bold" font-style="normal" fill="#51418E">+3.35%</text>
+<text x="805" y="221" text-anchor="middle" font-family="Arial" font-size="16.6" font-weight="normal" font-style="normal" fill="#19273E">3.067</text>
+<text x="902" y="221" text-anchor="middle" font-family="Arial" font-size="16.6" font-weight="normal" font-style="normal" fill="#19273E">3.170</text>
+</g>
+<g id="task-Math">
+<text x="24" y="266" text-anchor="start" font-family="Arial" font-size="17.5" font-weight="normal" font-style="normal" fill="#19273E">Math</text>
+<path d="M354 260 L209.74 260" fill="none" stroke="#A13943" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="164.721" cy="247" r="4.8" fill="#FFFFFF" stroke="#596780" stroke-width="1.75"/>
+<rect x="278.888" y="255.6" width="8.8" height="8.8" rx="0" fill="#FFFFFF" stroke="#596780" stroke-width="1.65"/>
+<polygon points="182.311,268 177.061,277.5 187.561,277.5" fill="#FFFFFF" stroke="#596780" stroke-width="1.6"/>
+<polygon points="202.14,260 209.74,252.4 217.34,260 209.74,267.6" fill="#A13943" stroke="#FFFFFF" stroke-width="1.25"/>
+<text x="718" y="266" text-anchor="end" font-family="Arial" font-size="17" font-weight="bold" font-style="normal" fill="#A13943">−2.75%</text>
+<text x="805" y="266" text-anchor="middle" font-family="Arial" font-size="16.6" font-weight="normal" font-style="normal" fill="#19273E">2.872</text>
+<text x="902" y="266" text-anchor="middle" font-family="Arial" font-size="16.6" font-weight="normal" font-style="normal" fill="#19273E">2.793</text>
+</g>
+<g id="task-RAG">
+<text x="24" y="311" text-anchor="start" font-family="Arial" font-size="17.5" font-weight="normal" font-style="normal" fill="#19273E">RAG</text>
+<path d="M354 305 L552.766 305" fill="none" stroke="#51418E" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="543.598" cy="292" r="4.8" fill="#FFFFFF" stroke="#596780" stroke-width="1.75"/>
+<rect x="578.501" y="300.6" width="8.8" height="8.8" rx="0" fill="#FFFFFF" stroke="#596780" stroke-width="1.65"/>
+<polygon points="532.123,313 526.873,322.5 537.373,322.5" fill="#FFFFFF" stroke="#596780" stroke-width="1.6"/>
+<polygon points="545.166,305 552.766,297.4 560.366,305 552.766,312.6" fill="#51418E" stroke="#FFFFFF" stroke-width="1.25"/>
+<text x="718" y="311" text-anchor="end" font-family="Arial" font-size="17" font-weight="bold" font-style="normal" fill="#51418E">+3.79%</text>
+<text x="805" y="311" text-anchor="middle" font-family="Arial" font-size="16.6" font-weight="normal" font-style="normal" fill="#19273E">3.082</text>
+<text x="902" y="311" text-anchor="middle" font-family="Arial" font-size="16.6" font-weight="normal" font-style="normal" fill="#19273E">3.198</text>
+</g>
+<g id="task-all">
+<text x="24" y="359" text-anchor="start" font-family="Arial" font-size="17.5" font-weight="bold" font-style="normal" fill="#19273E">Overall</text>
+<path d="M354 353 L473.646 353" fill="none" stroke="#51418E" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="463.394" cy="340" r="4.8" fill="#FFFFFF" stroke="#596780" stroke-width="1.75"/>
+<rect x="516.179" y="348.6" width="8.8" height="8.8" rx="0" fill="#FFFFFF" stroke="#596780" stroke-width="1.65"/>
+<polygon points="437.578,361 432.328,370.5 442.828,370.5" fill="#FFFFFF" stroke="#596780" stroke-width="1.6"/>
+<polygon points="466.046,353 473.646,345.4 481.246,353 473.646,360.6" fill="#51418E" stroke="#FFFFFF" stroke-width="1.25"/>
+<text x="718" y="359" text-anchor="end" font-family="Arial" font-size="17" font-weight="bold" font-style="normal" fill="#51418E">+2.28%</text>
+<text x="805" y="359" text-anchor="middle" font-family="Arial" font-size="16.6" font-weight="bold" font-style="normal" fill="#19273E">2.982</text>
+<text x="902" y="359" text-anchor="middle" font-family="Arial" font-size="16.6" font-weight="bold" font-style="normal" fill="#19273E">3.050</text>
+</g>
+<g id="legend">
+<circle cx="33" cy="433" r="4.8" fill="#FFFFFF" stroke="#596780" stroke-width="1.75"/>
+<text x="50" y="439" text-anchor="start" font-family="Arial" font-size="15.8" font-weight="normal" font-style="normal" fill="#4F5D72">Seed 1</text>
+<rect x="144.6" y="428.6" width="8.8" height="8.8" rx="0" fill="#FFFFFF" stroke="#596780" stroke-width="1.65"/>
+<text x="166" y="439" text-anchor="start" font-family="Arial" font-size="15.8" font-weight="normal" font-style="normal" fill="#4F5D72">Seed 2</text>
+<polygon points="265,428 259.75,437.5 270.25,437.5" fill="#FFFFFF" stroke="#596780" stroke-width="1.6"/>
+<text x="282" y="439" text-anchor="start" font-family="Arial" font-size="15.8" font-weight="normal" font-style="normal" fill="#4F5D72">Seed 3</text>
+<polygon points="382,433 390,425 398,433 390,441" fill="#51418E" stroke="none" stroke-width="1"/>
+<text x="409" y="439" text-anchor="start" font-family="Arial" font-size="15.8" font-weight="normal" font-style="normal" fill="#19273E">Pooled across seeds</text>
+<text x="939" y="439" text-anchor="end" font-family="Arial" font-size="15.4" font-weight="normal" font-style="normal" fill="#4F5D72">80 prompts per task, T = 1</text>
+</g>
+</svg>
