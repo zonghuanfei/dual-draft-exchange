@@ -1,105 +1,65 @@
-# Sparse rank exchange and sort-free verification for two distinct draft tokens
+# Dual Draft Exchange
 
-**Huanfei Zong (宗焕斐)** · Version 0.3.0 · [Changes](CHANGELOG.md)
+**Conditional path allocation for multi-draft speculative decoding**
 
-[中文技术报告 v0.1.0 · PDF](docs/technical-note-zh.pdf) · [中文说明](docs/README.zh.md) · [Method and proof](docs/method.md) · [Benchmarks](benchmarks/README.md) · [MIT license](LICENSE)
+Huanfei Zong (宗焕斐) · [MIT code license](LICENSE) · [Citation](CITATION.cff)
 
-A small model proposes two different next tokens. How often can we keep one of them while sampling from the target model's distribution? This repository implements a direct solution for a particular distribution over candidate pairs. It also tests the solution inside a binary speculative decoder.
+**[Read the manuscript (PDF, Chinese)](paper/PI-zh.pdf)**
 
-![An exactly enumerable three-token example. Both methods output the same distribution. Rank exchange raises the probability of reusing a draft from five sixths to one.](docs/figures/Fig1_rank_en.svg)
+多候选投机解码的条件路径分配与跨层验证 — 宗焕斐
 
-In the example the pairs AB, AC and BC are equally likely. Always taking the higher-ranked token initially leaves A without a win. Correcting the output law can then put A back on a trial where the proposals were B and C. Randomizing the ranks prevents that miss. The example is small enough to enumerate by hand. A uniform tie-breaking rule also solves this particular example.
+A draft model proposes distinct tokens. The verifier needs the probability of accepting each token in **the observed set**. For a product-weight set law (conditional Poisson sampling, CPS), PI obtains that row from a weighted path. It passes conditional means to the next level of the draft tree.
 
-## Three questions behind the verifier
+[Derivation](docs/method.md) · [Experiments and data](docs/experiments.md) · [NumPy reference](dual_draft/path.py) · [CUDA implementation](benchmarks/cuda/verify.cu)
 
-1. **How should the verifier split probability between the proposals?** [Sparse rank exchange](docs/method.md) turns the optimum for a product-weight distinct pair into conditional probabilities. The [reference](dual_draft/exchange.py) explicitly accounts for the probability of repeated draws.
-2. **How sparse can this construction be?** A queue needs at most *n* − 1 undirected exchange edges. The [stationary-kernel bound](docs/stationary.md) is tight for *n* ≥ 3 even if the rank transition is asymmetric. The two draws must be independent given identity, with winner-only acceptance and independent residual correction.
-3. **Which prefixes can skip sorting?** A [sufficient test](dual_draft/certificate.py) separates saturated tokens and checks the two largest remaining demand-to-capacity ratios. Terminal-only switching preserves expected yield with the upper layers fixed. Use [the CUDA implementation](benchmarks/v2/certificate.cuh) for the top-32 variant.
+## Rebuild the tables
 
-## New in v0.3.0
+From this directory, with Python 3.10 or newer, run
 
-[Extended proof](docs/stationary.md) · [Replication guide](benchmarks/v3/README.md) · [Paired counters](results/v3/) · [Recompute](results/recompute_v3.py)
+~~~sh
+python reproduce.py
+~~~
 
-With the same product-pair law, direct matching and projection followed by matching attain the same one-step hit rate. Across 1,920 saved model-prefix pairs they use 13.26 and 28.20 exchange edges on average. In our CUDA benchmark direct matching took 16.65–27.95% less solver time across five batch sizes. This includes the cost of the projection step in the baseline.
+The command uses the standard library. It reads the included counters, verifies the matched runs and writes the tables and depth curves under `work/tables/`. No network, weights or GPU are needed. For the numerical tests, including the independent linear programs, run
 
-| Model | Original yield gain vs UniVer | Four-seed yield gain | Four-seed throughput gain | Terminal replay time reduction vs pruning |
-|---|---:|---:|---:|---:|
-| SmolLM2 | +2.28% | +2.27% | +1.28% | 11.59% |
-| Qwen2.5 | +1.21% | +1.21% | +1.61% | 15.07% |
+~~~sh
+python -m pip install ".[check]"
+python checks/all.py
+~~~
 
-Each 480-prompt follow-up repeats the three original seeds and adds one seed on the same prompts. Timing depends on order. The 72-prompt terminal-only test is a separate ablation. Its full decode throughput relative to pruning was −0.81% and −2.40%, respectively, across two timing passes. The rows below retain the earlier measurements.
+## Use the verifier
 
-| Matched comparison | Before | After | Relative change |
-|---|---:|---:|---:|
-| SmolLM2, tokens per cycle vs UniVer, 480 prompts | 2.9824 | 3.0504 | +2.28% |
-| Qwen2.5, tokens per cycle vs UniVer, 480 prompts | 3.4283 | 3.4696 | +1.21% |
-| Qwen2.5, exchange off / on with identical proposal law | 3.3464 | 3.4696 | +3.68% |
-| Qwen2.5, verifier and state write, µs/batch, pruning / terminal test | 88.38 | 74.13 | −16.12% |
+~~~python
+from dual_draft import allocate, next_depth
 
-The 16.12% reduction is the historical v0.2.0 same-tree measurement. A separate 72-prompt decoding experiment recorded +2.22% throughput over pruning alone. The [measurement guide](docs/evaluation.md) separates this comparison from complete model runs, engine changes and seed variation. The [GPU instructions](benchmarks/v2/README.md) describe the extensions.
+# Equal CPS weights, target probabilities (1, 2, 3)/6, observed tokens 0 and 2.
+node = allocate([1, 1, 1], [1, 2, 3], [0, 2])
+print(node.mass)     # [0.1875, 0.8125]
+print(node.reach)    # [0.1875, 1.0]
 
-## Try it locally
+children = [([1, 3], [1, 0], 1), ([1], [1], 1)]
+print(next_depth(node, children))  # 1.0
+~~~
 
-The reference needs Python 3.10 or newer and uses only the standard library. From the repository root run
+Token IDs are zero-based. To sample candidates, call `proposal(raw_draft, k)` once for the benchmark weights, then pass those weights to both `draw_cps` and `allocate`. A prepared `PathPlan` can answer additional queries at the same prefix. See the [three-token example](examples/three_tokens.py).
 
-```shell
-python -m examples.three_tokens
-python -m unittest discover -s tests -v
-python results/recompute.py
-python -m examples.certificates
-python results/recompute_v2.py
-python results/recompute_v3.py
-```
+## What the method provides
 
-The first command prints exact three-token probabilities. The second checks finite cases against all subsets and tests sampling. The third recomputes reported aggregate rates from per-batch timing and per-prompt token counts. The fourth command shows certificate outcomes and zero reach. The final two commands rebuild the v2 and v3 comparisons. None downloads a model.
+* **Conditional allocation.** Adjacent prefix slacks and density gaps define a path. Two directional recursions and a scan produce the branch probabilities for one observed set. The verifier uses O(n log n + nk) preprocessing, O(n + k) per prepared query and O(n + k) space for n supported tokens and k proposals. The reference sampler has its own O(nk) table.
+* **Conditional averaging.** Integrating the auxiliary interval preserves the expected current hit. For fixed sibling order, fixed child laws and quotas, fresh child draws and one-step optimal child verifiers, the attainable expected next-depth hit rate can only increase or stay unchanged. This is a local result.
 
-```python
-from random import Random
-from dual_draft import build_plan, odds_weights, propose
+The optimal CPS acceptance value and prefix reduction are due to [Hu et al.](https://arxiv.org/abs/2502.18779v2). The conditional tree framework follows [Traversal](https://arxiv.org/abs/2505.12398) and [UniVer](https://arxiv.org/abs/2605.04543v2). The contribution here is the construction for observed CPS sets and the effect of its integrated allocation on the next depth. The [successive-proposal construction](https://github.com/infinityscroll/speculative-decoding-counterexamples/blob/main/verifier/THEOREM.md) concerns a different set law.
 
-rng = Random(7)
-q = odds_weights([0.50, 0.30, 0.20])  # optional, used on both sides
-a, b = propose(q, rng)
-# The target is evaluated after proposing. Token 3 is outside draft support.
-plan = build_plan(q, [0.10, 0.45, 0.35, 0.10])
-token = plan.sample(a, b, rng)
-print((a, b), token, plan.optimum)
-```
+## Measured comparisons
 
-The reference uses local token indices. Map both models to a common vocabulary first. Supply positive proposal weights on the draft support and append any other target masses at the end. The final entry returned by `plan.conditional(a, b)` is a virtual parent rejection. Its mass is zero at the root. For a tree, consult the [conditional rule](docs/method.md).
+Table 1 uses the same depth-three, 15-position budget and the same forward path within each comparison. Changes are relative to the named method in the same run group.
 
-## Original SmolLM2 experiment
+| Draft → target | Batch | Tokens/cycle vs RRSw | Decode tokens/s vs RRSw | Tokens/cycle vs UniVer | Decode tokens/s vs UniVer |
+|---|---:|---:|---:|---:|---:|
+| Qwen2.5-Instruct 0.5B → 1.5B | 16 | +5.70% | +7.60% | +1.91% | +2.44% |
+| SmolLM2 135M → 1.7B | 16 | +8.07% | +9.04% | +4.15% | +6.00% |
+| Qwen2.5-Instruct 0.5B → 1.5B | mixed | +5.42% | +3.13% | +1.50% | +1.35% |
 
-The primary experiment used SmolLM2-135M and SmolLM2-1.7B on an RTX 4070 Laptop. It covers the first prompt of each of 480 Spec-Bench items, three seeds, 16 verification cycles per request, temperature 1 and a full binary tree of depth 3. Each model used a separately normalized top-32 distribution. All verifiers were implemented in the same local backend.
+Measurements use an RTX 4070 Laptop GPU and separately renormalized top-32 distributions. They compare complete proposal and verification methods. The matched CPS controls in Table 2 isolate allocation. The five temperature and topology settings in Table 3 include a low-temperature case where PI trails UniVer in yield. See [protocol and replay](docs/experiments.md) for all four tables.
 
-| Method | Tokens per cycle | Aggregate decode tokens/s |
-|---|---:|---:|
-| Target alone | 1.0000 | 407.28 |
-| Vanilla RRSw | 2.8166 | 525.01 |
-| Traversal | 2.8617 | 530.29 |
-| Hu Greedy | 2.9397 | 547.26 |
-| UniVer | 2.9824 | 552.88 |
-| Local exchange | 3.0042 | 560.59 |
-| Exchange with UniVer's cross-level rule | **3.0504** | **568.68** |
-
-Three different comparisons answer different questions.
-
-- **Does the exchange step help?** On a matched 96-prompt, three-seed subset it raised yield by 6.03% and throughput by 4.39% over disabling exchange with recalibrated correction. The three yield gains were 7.08%, 4.85% and 6.15%.
-- **Does the combined method improve on UniVer?** The main run gained 2.28% in yield and 2.86% in throughput. On the 96-prompt run yield rose 1.75% but throughput fell 1.63%. There is no uniform wall-time guarantee.
-- **How much does the whole speculative pipeline help?** The main configuration delivered 1.396× the throughput of the separately timed target-only baseline. That comparison includes drafting, tree verification and cache reuse.
-
-An additional BF16 run with a 360M target and the 135M drafter improved yield by 1.98% and throughput by 2.39% over UniVer on 96 prompts. An earlier FP16 run failed a numerical check and was excluded in full. See the [replacement measurements](results/swap_target_summary.json).
-
-[Full totals](results/summary.json) · [Batch records](results/batch_counts.csv) · [Ablations](results/ablate_summary.json) · [Replication](results/replication.json)
-
-## Scope
-
-At low temperature the fixed-head baseline is competitive. At temperature 0.3 on 96 further prompts the combined method was 2.79% slower than UniVer. On 240 distinct math questions the equally weighted yield difference was −0.14%. Qwen3.5 results are single-position probability calculations only. See [protocol and limitations](benchmarks/README.md).
-
-The output law is preserved in exact arithmetic for the chosen target distribution. The top-32 test concerns a truncated distribution. Floating-point model execution can vary with batch shape. Matching the law does not require identical random continuations.
-
-## Attribution
-
-The contributions documented here are the conditional construction, the tight edge result in the specified class and the sufficient test with a terminal-layer guarantee. Shared backend tuning is reported as engineering. The four-page PDF and Typst source capture the original v0.1.0 note. The acceptance bound, conditional Poisson sampling and the UniVer framework have prior literature. [Related work](docs/related-work.md) separates these contributions. This is a preliminary technical report. The repository establishes what is released under this version, without asserting priority over all equivalent constructions.
-
-Source code is available under the [MIT license](LICENSE). Upstream datasets, model checkpoints and third-party libraries retain their own terms. See [CITATION.cff](CITATION.cff) for citation metadata.
+The installable package exposes the verifier in `dual_draft`. The repository also includes research data, checks and optional device code. This release changes the Python interface to focus on multi-draft verification.

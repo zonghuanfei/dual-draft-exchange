@@ -1,8 +1,0 @@
-{
-  "total": 3500,
-  "direct": 2136,
-  "saturated": 684,
-  "fallback": 680,
-  "max_target_error": 5.551115123125783e-16,
-  "max_cut_error": 4.440892098500626e-16
-}

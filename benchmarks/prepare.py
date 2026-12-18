@@ -1,111 +1,86 @@
-"""Prepare local inputs from pinned public files. Downloads are opt-in."""
+"""Prepare the public Spec-Bench first turns and requested model pairs."""
 
+import argparse, hashlib, json, shutil, urllib.request
 from pathlib import Path
-import hashlib
-import argparse
-import json
-import re
-import random
-import urllib.request
-import shutil
 
-HERE = Path(__file__).resolve().parent
-WORK = HERE / "work"
-IN = WORK / "inputs"
-MODELS = WORK / "models"
-SPEC = "https://raw.githubusercontent.com/hemingkx/Spec-Bench/main/data/spec_bench/question.jsonl"
-GSM = "https://raw.githubusercontent.com/openai/grade-school-math/master/grade_school_math/data/test.jsonl"
-TOKENIZER_SHA = "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+BASE = Path(__file__).resolve().parent
+SPEC = (
+    "https://raw.githubusercontent.com/hemingkx/Spec-Bench/main/data/spec_bench/question.jsonl"
+)
+SPEC_SHA = "4b6d33e79484f9841c487ee87d1cf6aa8c6066f61d5d482ff09e5a007fafdf04"
+FAMILIES = {"qwen": ("0.5B", "1.5B"), "smol": ("135M", "1.7B")}
 
 
-def fetch(path, url, allowed):
-    if not path.exists():
-        if not allowed:
+def digest(path):
+    out = hashlib.sha256()
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(1024**2), b""):
+            out.update(block)
+    return out.hexdigest()
+
+
+def fetch(path, url, expected, allow):
+    if not path.is_file():
+        if not allow:
             raise FileNotFoundError(
-                f"Missing {path}. Supply locally or enable the corresponding download option."
+                f"{path.name} missing. Provide it locally or use --download."
             )
         print("Downloading", url, flush=True)
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(path.suffix + ".part")
-        with urllib.request.urlopen(url, timeout=90) as stream, tmp.open("wb") as out:
-            shutil.copyfileobj(stream, out)
+        with urllib.request.urlopen(url, timeout=120) as response, tmp.open("wb") as fp:
+            shutil.copyfileobj(response, fp)
+        if digest(tmp) != expected:
+            raise ValueError(f"Unexpected checksum for {url}")
         tmp.replace(path)
+    elif digest(path) != expected:
+        raise ValueError(f"Unexpected checksum for {path.name}")
     return path
 
 
-def digest(path):
-    sha = hashlib.sha256()
-    with path.open("rb") as f:
-        for block in iter(lambda: f.read(1024 * 1024), b""):
-            sha.update(block)
-    return sha.hexdigest()
-
-
-def verify(ok, file):
-    if not ok:
-        raise RuntimeError(
-            f"Unexpected hash or content in {file}. Check the dataset revision and encoding."
+def encode(rows, family, tokenizer):
+    domains = ["MT", "Translation", "Summary", "QA", "Math", "RAG"]
+    if len(rows) != 480:
+        raise ValueError("Expected 480 source rows")
+    for i, item in enumerate(rows):
+        prompt = item["turns"][0].strip()
+        if family == "qwen":
+            prompt = (
+                "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\n"
+                + prompt
+                + "<|im_end|>\n<|im_start|>assistant\n"
+            )
+        tokens = tokenizer.encode(prompt, add_special_tokens=False).ids
+        yield dict(
+            id=item["question_id"], group=domains[i // 80], length=len(tokens), tokens=tokens
         )
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--download-data", action="store_true")
-    ap.add_argument("--download-models", action="store_true")
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--work", type=Path, default=BASE.parent / "work")
     ap.add_argument(
-        "--data-only",
-        action="store_true",
-        help="Requires the local 135M tokenizer. Skip model weights.",
+        "--download", action="store_true", help="Opt in to public dataset and model downloads."
     )
+    ap.add_argument("--family", choices=(*FAMILIES, "both"), default="both")
     args = ap.parse_args()
     from tokenizers import Tokenizer
 
-    IN.mkdir(parents=True, exist_ok=True)
-    (WORK / "results").mkdir(exist_ok=True)
-    spec = fetch(IN / "question.jsonl", SPEC, args.download_data)
-    gsm = fetch(IN / "test.jsonl", GSM, args.download_data)
-    verify(
-        digest(spec) == "4b6d33e79484f9841c487ee87d1cf6aa8c6066f61d5d482ff09e5a007fafdf04", spec
-    )
-    raw = gsm.read_bytes()
-    verify(
-        hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
-        == "e4c2ff4942b9a78bd74f04141224c11e28d12dc9",
-        gsm,
-    )
-    models = json.loads((HERE / "models.json").read_text())
-    for name, entry in models.items():
-        dst = MODELS / name
-        if not args.data_only:
-            for f in ["config.json", "model.safetensors"]:
-                fetch(dst / f, entry["url"] + f, args.download_models)
-            verify(digest(dst / "model.safetensors") == entry["weights_sha256"], dst)
-        if name == "135M":
-            tok = fetch(
-                dst / "tokenizer.json", entry["url"] + "tokenizer.json", args.download_models
-            )
-            verify(digest(tok) == TOKENIZER_SHA, tok)
-    tokenizer = Tokenizer.from_file(str(tok))
-    domains = ["MT", "Translation", "Summary", "QA", "Math", "RAG"]
-    rows = [json.loads(t) for t in spec.read_text("utf8").splitlines()]
-
-    def encode(ix, label, text):
-        ids = tokenizer.encode(text.strip(), add_special_tokens=False).ids
-        return dict(id=ix, group=label, length=len(ids), tokens=ids)
-
-    data = [encode(r["question_id"], domains[i // 80], r["turns"][0]) for i, r in enumerate(rows)]
-    normalize = lambda x: re.sub("[^a-z0-9]", "", x.lower())
-    seen = {normalize(r["turns"][0]) for r in rows}
-    questions = [json.loads(t)["question"] for t in raw.decode("utf8").splitlines()]
-    free = [i for i, q in enumerate(questions) if normalize(q) not in seen]
-    verify(len(data) == 480 and len(free) == 1239, gsm)
-    indices = random.Random(38183).sample(free, 160)
-    extra = [encode(i, "GSM8K", questions[i]) for i in indices]
-    verify(len({tuple(x["tokens"]) for x in extra}) == 160, gsm)
-    for name, x in [("bench", data), ("gsm_tokens", extra)]:
-        (IN / (name + ".json")).write_text(json.dumps(x), "utf8")
-    shutil.copyfile(HERE / "validation.json", IN / "validation.json")
-    print("Prepared", len(data), "first prompts and", len(extra), "extra math prompts.")
+    config = json.loads((BASE / "models.json").read_text(encoding="utf8"))
+    folder = args.work / "inputs"
+    spec = fetch(folder / "question.jsonl", SPEC, SPEC_SHA, args.download)
+    rows = list(map(json.loads, spec.read_text(encoding="utf8").splitlines()))
+    for fam, sizes in FAMILIES.items():
+        if args.family not in ["both", fam]:
+            continue
+        for k in sizes:
+            entry = config[k]
+            for name, sha in entry["sha256"].items():
+                fetch(args.work / "models" / k / name, entry["url"] + name, sha, args.download)
+        tok = Tokenizer.from_file(str(args.work / "models" / sizes[0] / "tokenizer.json"))
+        name = "qinput.json" if fam == "qwen" else "bench.json"
+        (folder / name).write_text(json.dumps(list(encode(rows, fam, tok))), encoding="utf8")
+        print("Prepared", fam, len(rows), "prompts")
 
 
 if __name__ == "__main__":

@@ -1,15 +1,14 @@
 cff-version: 1.2.0
-message: "Please cite this software and its accompanying technical note if you use the implementation."
-title: "Sparse Rank Exchange for Two Distinct Draft Tokens"
+message: "Please cite the software release and commit used for your experiments."
+title: "Dual Draft Exchange: Conditional Path Allocation for Multi-Draft Speculative Decoding"
 type: software
 authors:
-  - family-names: "Zong"
-    given-names: "Huanfei"
-version: "0.3.0"
-repository-code: "https://github.com/zonghuanfei/dual-draft-exchange"
+  - family-names: Zong
+    given-names: Huanfei
+version: "0.5.0"
 license: MIT
+repository-code: "https://github.com/zonghuanfei/dual-draft-exchange"
 keywords:
   - speculative decoding
-  - multi-draft verification
   - conditional Poisson sampling
   - optimal transport

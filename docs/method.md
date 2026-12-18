@@ -1,77 +1,122 @@
-# A direct verifier for two distinct proposals
+# From a distinct draft set to conditional branch probabilities
 
-**Huanfei Zong · 17 December 2026**
+[Reference verifier](../dual_draft/path.py) · [Exact checks](../checks/fractions_check.py) · [Experiments](experiments.md)
 
-[Reference code](../dual_draft/exchange.py) · [CUDA implementation](../benchmarks/paths.cu) · [Prior work](related-work.md)
+A draft model proposes a set of distinct tokens. The target model supplies probabilities at that prefix. A verifier must decide how much probability to give each observed token and when to draw a correction. A scalar acceptance bound alone leaves this allocation unspecified.
 
-## What is being optimized?
+## 1. The law and a necessary cut
 
-At one prefix, let $p$ denote the normalized target distribution. Fix positive draft weights $q$ summing to one on a support of $n\ge2$ tokens. Extra target tokens can lie outside that support. Both candidates must be chosen before seeing the target scores. Draw an ordered pair with
-
-$$
-P(i,j)=\frac{q_i q_j}{Z},\quad i\ne j,\qquad Z=1-\sum_i q_i^2.
-$$
-
-One implementation draws the first token with mass $q_i(1-q_i)/Z$ and draws the second from the remaining weights. Drawing the first directly from $q$ would give successive sampling, a different law. The odds transform applied to the draft model in the main benchmark is optional. It changes the proposal weights, so the verifier must use the same transformed weights.
-
-We want to generate a token with marginal $p$ while maximizing the probability that it is one of the pair. For any set $A$ of draft tokens, the probability of both tokens being inside $A$ is $[q(A)^2-\sum_{i\in A}q_i^2]/Z$. The excess of that value over $p(A)$ is a lower bound on the miss probability. The optimal value and related prefix reductions have prior literature, notably [Hu et al.](https://arxiv.org/pdf/2502.18779v2#page=5).
-
-## Return the diagonal to an auxiliary problem
-
-Imagine two independent draws. If both are token $i$, any rule selecting a real candidate must return $i$. The auxiliary target can therefore assign precisely this extra probability to that token.
+Normalize the positive weights $q_1,\ldots,q_n$ to sum to one. A size-$k$ conditional Poisson sample (CPS) has law
 
 $$
-p'_i=Zp_i+q_i^2.
+\Pr(S)=\frac{\prod_{i\in S}q_i}{e_k(q)},\qquad 1\le k\le n,
 $$
 
-If an auxiliary selector has winner marginal $w$, conditioning the input pair on being distinct gives winner marginal $v_i=(w_i-q_i^2)/Z$. This identity applies before final acceptance. Using $p'_i/w_i$ as the acceptance ratio on distinct pairs would generally be wrong.
+where $e_k$ is the elementary symmetric polynomial of degree $k$ and $e_0=1$. The algorithm also accepts a target with mass outside this support. For a node reached with probability $t$, use $p=tP$ and append a virtual rejection atom of mass $1-t$. The first $n$ entries align with the draft weights. All guarantees below concern the supplied target law averaged over draft sets and verification randomness at a fixed prefix.
 
-## Build a sparse random ranking
-
-Sort by increasing $p'_i/q_i$, breaking ties by index. Use the resulting order for the rest of the construction. Let
+Sort by increasing $p_i/q_i$ with stable ties. With zero initial prefix sums define
 
 $$
-Q_i=\sum_{k\le i}q_k,\quad b_i=Q_i^2-Q_{i-1}^2,\quad h_i=Q_i+Q_{i-1},\quad d_i=b_i-p'_i .
+Q_i=\sum_{h\le i}q_h,\qquad
+b_i=\frac{q_i e_{k-1}(q_{1:i-1})}{e_k(q)},\qquad
+D_i=\sum_{h\le i}(b_h-p_h).
 $$
 
-The larger of two independent ranks wins with mass $b_i=q_i h_i$. In order, enqueue negative gaps. Use each positive gap to fill earlier waiting deficits, oldest first. Write $f_{ij}$ for the amount sent from $j$ to $i<j$ and $r_i$ for the gap left after matching. For each nonzero flow use
+Here $b_i=\Pr(\max S=i)$. If the whole set lies in a prefix, a hit must spend output mass in that prefix. Thus a miss has probability at least $\max_{0\le i\le n}D_i$. The optimal value and prefix reduction are known from [Hu et al.](https://arxiv.org/pdf/2502.18779v2#page=5). The construction below attains this bound while returning all branch masses for one observed set.
+
+## 2. Build a winner marginal
+
+Let $G$ be the least concave majorant of the points $(Q_i,D_i)$ including the origin. Pool consecutive segments until their slopes are nonincreasing. Write
 
 $$
-M_{ij}=M_{ji}=\frac{f_{ij}}{h_j-h_i},\qquad M_{ii}=q_i-\sum_{j\ne i}M_{ij}.
+c_i=\frac{G(Q_i)-G(Q_{i-1})}{q_i},\qquad
+v_i=p_i+q_i c_i,\qquad s_i=v_i/q_i,\qquad
+\delta_i=G(Q_i)-D_i=\sum_{h\le i}(v_h-b_h).
 $$
 
-Every matched pair satisfies $h_i<p'_i/q_i\le p'_j/q_j<h_j$. For each receiver, the total incoming flow is at most $p'_i-b_i$ and the denominator is at least $p'_i/q_i-h_i$. The off-diagonal row mass is thus at most $q_i$. The corresponding donor argument uses $b_j-p'_j$ and $h_j-p'_j/q_j$. Consequently the diagonal is nonnegative. Every match exhausts a donor or receiver. At most $n-1$ undirected edges are needed.
-
-Token $i$ independently draws a temporary rank from $M_{i,:}/q_i$. Choose the original identity with the higher rank and break ties for the first draw. Symmetry keeps the unconditional rank marginal equal to $q$. Counting both positions, the multiplier for rank $k$ is $Q_k+Q_{k-1}$, including ties exactly once. Hence $w=Mh=p'+r$. The implementation integrates out both rank draws with a cumulative sum. This preserves the original candidate IDs in the tree.
-
-## Correct the winner
-
-On distinct inputs $v_i=p_i+r_i/Z$. Accept a winner with $v_i>0$ with probability $\min(1,p_i/v_i)$. On rejection sample from normalized $(p-v)_+$ including target mass outside the draft support. The output mass at $i$ is $\min(p_i,v_i)+(p_i-v_i)_+=p_i$.
-
-During the scan, a surplus becomes stranded exactly when the running sum sets a new positive record. Thus
+The endpoint slacks vanish, so $v$ sums to one. Within each segment $s_i$ is nondecreasing. At a contact $i$, the adjacent slacks give $v_i\le b_i$ and $v_{i+1}\ge b_{i+1}$. Since $b_i/q_i$ is nondecreasing, the ordering extends across contacts. Also $v_1\ge b_1\ge0$. By decreasing slopes,
 
 $$
-\sum_i(r_i)_+=\max\left(0,\max_k \left[Q_k^2-\sum_{i\le k}p'_i\right]\right).
+\sum_i(v_i-p_i)_+ = \max G = \max_i D_i.
 $$
 
-After division by $Z$ this is the rejection probability and a prefix lower bound on misses. A miss requires rejection, so the rule attains the bound. The statement is about this sampling law and one step. It gives no universal ordering of proposal laws or runtime.
+The remaining problem is to realize $v$ using winners drawn only from $S$.
 
-## Conditional tree use
+## 3. Turn the slack into a path
 
-Following [UniVer](https://arxiv.org/html/2605.04543v2#S4), use the scaled target $t p$ with a virtual outside outcome of mass $1-t$ at node reach $t$. Let $a,b$ be the conditional probabilities allocated to the two children, including any accidental fallback hits. Process the left subtree with reach $a$ and the right subtree conditional on left failure with reach $b/(1-a)$. If $a=1$, the right branch is unreachable. The fallback is normalized on the other outcomes. Use fresh randomness below each node. Ranking never changes the cached tokens.
+Let $g_i=s_{i+1}-s_i$. Between adjacent ranks put conductance $w_i=\delta_i/g_i$. A zero slack cuts the edge, including when the gap also vanishes. A positive slack at zero gap contracts the edge. Write $L_w$ for the weighted path Laplacian. With no contractions put
 
-The positional extension relies on the existing prefix mechanism. Optimality of the whole tree does not follow from optimizing one node. The sequential construction needs sorting plus a linear scan and sparse storage. The released GPU kernel specializes to 32 support entries and uses parallel scans and interval matching.
+$$
+A=(\operatorname{diag}(q)+L_w)^{-1}.
+$$
 
-## Why a universally superior proposal is impossible here
+The flux identity $(L_ws)_i=\delta_{i-1}-\delta_i=b_i-v_i$ yields $Ab=s$. Constant signals give $Aq=\mathbf 1$. For contractions, sum both right-hand sides over each merged block and lift the inverse by repeating its block rows and columns. Internal fluxes cancel, preserving both identities.
 
-Suppose the competitor always includes its top token and draws one more from the tail. To dominate it on every possible target, another two-distinct-token law would have to include each token at least as often. Test this with a target concentrated on each individual token. The inclusion probabilities sum to two for each law, so all must be equal. The head must then always appear and the remaining inclusion probabilities determine the whole unordered pair law. If the competitor already attains its law's optimum, no strict universal improvement is possible.
+To avoid a dense inverse, eliminate from the left with
 
-This explains why the matched ablation and the comparison with UniVer answer different questions. The former tests a selection mechanism. The latter also changes the candidate distribution.
+$$
+L_1=q_1,\qquad
+\beta_i=\frac{\delta_i}{\delta_i+g_iL_i},\qquad
+L_{i+1}=q_{i+1}+\beta_iL_i .
+$$
 
-## Optional bound on the cost of omitting the top token
+Use zero for a cut and one for a contraction. Mirror the recursion from the right to obtain $R_i$ and the reverse coefficients. Tridiagonal elimination gives $A_{jj}=1/(L_j+R_j-q_j)$ and $A_{ij}=\beta_i A_{i+1,j}$ for $i<j$, with the reflected recursion on the right.
 
-Here is a useful special case, separate from the all-token odds weighting used in the main run. Give the head token a positive weight $a$ and let the remaining weights be a distribution $r$ summing to one. Set $b=1-\sum_i r_i^2$. Under the product-weight distinct-pair law, the probability of omitting the head is $\delta=b/(2a+b)$.
+## 4. Why the allocation works
 
-Conditioned on seeing the head, the other token has distribution $r$. Let $H_S$ be the optimal hit rate of that fixed-head strategy and $H_T$ the optimal hit rate of the tail-only pairs. Optimizing the entire law can always emulate the strategy that solves the two cases separately. Thus $H\ge(1-\delta)H_S+\delta H_T\ge H_S-\delta$. A target concentrated entirely on the head attains equality in the last bound. If the tail contains only one token, simply keep the fixed pair.
+For interval $I=[l,r]$ define a nonnegative weight, with out-of-range entries set to zero,
 
-For $0<\varepsilon<1$, choosing $a\ge b(1-\varepsilon)/(2\varepsilon)$ caps the worst-case loss at $\varepsilon$. This is a statement about one-step hit probability. Larger caps can yield larger average improvements, with larger individual losses. [Exploratory calculations](../results/regret.json) use this one-parameter modification. The cap was not applied in the end-to-end timing experiments.
+$$
+B_I=A_{lr}-A_{l-1,r}-A_{l,r+1}+A_{l-1,r+1}.
+$$
+
+Indeed, by symmetry and the two recursions this equals $A_{lr}$ times one minus the left boundary coefficient and one minus the right boundary coefficient, multiplied together. Both coefficients lie in $[0,1]$. Telescoping twice gives $\sum_{I\ni i,j}B_I=A_{ij}$. Hence $\sum_{I\ni j} B_I q(I)=1$ by $Aq=\mathbf 1$, with $q(I)=\sum_{i\in I}q_i$.
+
+For the proof, imagine drawing an interval containing $j=\max S$ with probability $B_I q(I)$. Set $T=S\cap I$ and $r'=|T|$. A proposed winner $i\in T$ receives probability
+
+$$
+\frac{q_i+[q(I)-q(T)]/r'}{q(I)}.
+$$
+
+Each selected token keeps its own weight and receives an equal share of unselected weight inside the interval. Conditional on this interval, the outside set and $r'\ge1$, the inside set still has the CPS law. The interval probability is constant over all compatible inside sets. Swapping one identity gives
+
+$$
+q_h\Pr(i\in T,h\notin T)=q_i\Pr(h\in T,i\notin T).
+$$
+
+Summing over $h\in I$ shows that the expected share of unused weight for $i$ is $q_i\Pr(i\notin T)$. Adding its retained weight gives conditional winner probability $q_i/q(I)$. The marginal is therefore $q_i\sum_{I\ni i}B_I\sum_{j\in I} b_j=q_i(Ab)_i=v_i$.
+
+## 5. Eliminate the interval draw
+
+For the observed set, compute only $a_i=A_{ij}$ for $i\le j$, with $a_0=0$. Let $U_l$ be the sum of weights of unselected ranks in $[l,j]$ and $N_l=|S\cap[l,j]|$. The conditional winner mass for $i\in S$ is
+
+$$
+W_i(S)=q_i a_i+\sum_{l=1}^i (a_l-a_{l-1})\frac{U_l+R_j-q_j}{N_l}.
+$$
+
+For a fixed $l$, summing $B_{[l,r]}$ over $r\ge j$ gives $a_l-a_{l-1}$. For an unselected $h>j$, the same sum over $r\ge h$ equals $(a_l-a_{l-1})A_{jh}/A_{jj}$. Summing these contributions against $q_h$ adds $R_j-q_j$ by the right recursion. One reverse scan and one forward scan suffice.
+
+Allocate branch mass $x_i=W_i(S)\min(1,p_i/v_i)$, using zero at $v_i=0$. Give the remaining probability to a draw from normalized $(p-v)_+$, with $v=0$ off support. Skip the correction when the remainder is zero. Averaging over $S$ gives $\min(p,v)+(p-v)_+=p$. The expected rejection rate equals the cut bound. Every miss requires a rejection, so the hit rate is optimal.
+
+**Cost.** The elementary symmetric recurrence and sorting take $O(nk+n\log n)$ time. A prepared query takes $O(n+k)$ time. The verifier uses $O(n+k)$ space, plus any outside correction entries. The separate reference sampler stores an $O(nk)$ prefix table. The model benchmark fixes $n=32$ and $k\le3$. The mathematical identities use real arithmetic.
+
+## 6. Propagating conditional means
+
+Fix the assigned parent masses $x_i$, child laws, target distributions $P_i$ and quotas. At the time of choosing the order, no sampled grandchild identities may be used. If a set $J$ of siblings precedes child $i$, the remaining mass is $m_J=1-\sum_{j\in J}x_j$. The conditional reach is $x_i/m_J$. At zero remainder all later contributions vanish.
+
+Let $C_i(H)$ be the probability that the child draft set lies inside $H$. The best contribution to the next depth is
+
+$$
+V_i(m)=\min_H\{m[1-C_i(H)]+x_iP_i(H)\}.
+$$
+
+A leaf contributes zero. For one draft, $V_i(m)=\sum_h\min(mq_{ih},x_iP_{ih})$. For CPS, the prefix order is unchanged by scaling the target, so a child can store the affine lines once.
+
+**Conditioning.** Each minimum of affine functions is jointly concave in $(m,x_i)$. For a fixed order, $m$ is affine in the earlier masses. Averaging out the auxiliary interval draws therefore preserves current expected hits and weakly increases attainable expected next-depth hits by Jensen's inequality. This uses fresh independent child draws and one-step optimal child verification. It gives no bound on later depths or elapsed time.
+
+
+### Three-token example
+
+Use equal draft weights, target probabilities $(1,2,3)/6$ and $k=2$. In the order $(1,2)$, $(1,3)$, $(2,3)$ the two probabilities are respectively $(5,11)/16$, $(3,13)/16$, $(5,11)/16$. Averaging the three rows restores the target.
+
+For the observed pair $(1,3)$, let $a$ be the first branch mass. Its child proposes one token with distribution $(1/4,3/4)$, against target $(1,0)$. The other child always succeeds. The next-depth hit probability is $\min(a,1/4)+1-a$. Drawing an interval sets $a=1/2$ with probability $3/8$ and zero otherwise, giving $29/32$ in expectation. Integration passes $a=3/16$ and gives one. The [executable example](../examples/three_tokens.py) uses zero-based token IDs.

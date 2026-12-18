@@ -4,13 +4,23 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dual-draft-exchange"
-version = "0.3.0"
-description = "Sparse rank exchange for two distinct draft tokens"
+version = "0.5.0"
+description = "Conditional path allocation for multi-draft speculative decoding"
+authors = [{name = "Huanfei Zong"}]
 readme = "README.md"
 requires-python = ">=3.10"
-authors = [{name = "Huanfei Zong"}]
 license = {file = "LICENSE"}
-dependencies = []
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+check = ["scipy>=1.10"]
+inputs = ["tokenizers>=0.20", "safetensors>=0.4"]
+
+[project.urls]
+Repository = "https://github.com/zonghuanfei/dual-draft-exchange"
 
 [tool.setuptools]
 packages = ["dual_draft"]
+
+[tool.black]
+line-length = 96
