@@ -10,6 +10,8 @@ def main():
     for cmd in [
         ["-m", "unittest", "discover", "-s", "tests"],
         ["examples/three_tokens.py"],
+        ["checks/strict_gain.py"],
+        ["checks/common_minimizer.py"],
         ["checks/fractions_check.py"],
         ["checks/two_layers.py"],
         ["checks/linear_program.py"],

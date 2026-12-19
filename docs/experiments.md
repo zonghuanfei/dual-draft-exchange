@@ -9,11 +9,11 @@
 | table1.csv | [Decode counters](../data/decoding.csv) | Three cohorts with all five verifiers. Tau counts accepted draft tokens plus one target token per cycle. |
 | table2.csv | [Decode counters](../data/decoding.csv) and [frozen estimates](../data/frozen.csv) | Two live joint/split comparisons and seven conditional-expectation comparisons. |
 | table3.csv | [Decode counters](../data/decoding.csv) | Three temperatures at depth 3 and two additional layouts at temperature 1. Same prompts throughout. |
-| tableA1.csv | [Solver timings](../data/solver.csv) | Median microseconds per batch for three complete solvers, 18 repetitions per cell. Lower is better. |
+| tableA1.csv | [Solver timings](../data/solver.csv) | Table 4 in the current manuscript. Median microseconds per batch for three complete solvers, 18 repetitions per cell. Lower is better. |
 | equivalent.csv | [Paired counters](../data/equivalent.csv) | Entire decode comparison varying only interval evaluation. |
-| depths.csv | [Decode counters](../data/decoding.csv) | Figure 2 uses D5N31. Each value is the fraction of request cycles with at least that many accepted drafts. |
+| depths.csv | [Decode counters](../data/decoding.csv) | Figure 3 uses D5N31. Each value is the fraction of request cycles with at least that many accepted drafts. |
 
-Figure 1 is reproduced by [three_tokens.py](../examples/three_tokens.py). The numerical checks enumerate [rational set laws](../checks/fractions_check.py), [small two-level trees](../checks/two_layers.py), [linear programs](../checks/linear_program.py) and [baseline transitions](../checks/baselines.py).
+[Figure files](../paper/README.md) are available in English and Chinese. Figures 1 and 2 are checked with [exact fractions](../checks/strict_gain.py). The reference implementation for Figure 1 is reproduced by [three_tokens.py](../examples/three_tokens.py). The [common-minimizer test](../checks/common_minimizer.py) checks Appendix A.5 on a two-token grid. The numerical checks enumerate [rational set laws](../checks/fractions_check.py), [small two-level trees](../checks/two_layers.py), [linear programs](../checks/linear_program.py) and [baseline transitions](../checks/baselines.py).
 
 ## Design
 
@@ -61,4 +61,4 @@ python benchmarks/solver.py
 python benchmarks/solver.py --time
 ~~~
 
-The Python scripts read the included data without modifying them. Local replay results and generated tables are ignored by Git.
+The Python scripts read the included data without modifying them.

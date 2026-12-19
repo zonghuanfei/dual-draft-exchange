@@ -102,21 +102,30 @@ Allocate branch mass $x_i=W_i(S)\min(1,p_i/v_i)$, using zero at $v_i=0$. Give th
 
 ## 6. Propagating conditional means
 
-Fix the assigned parent masses $x_i$, child laws, target distributions $P_i$ and quotas. At the time of choosing the order, no sampled grandchild identities may be used. If a set $J$ of siblings precedes child $i$, the remaining mass is $m_J=1-\sum_{j\in J}x_j$. The conditional reach is $x_i/m_J$. At zero remainder all later contributions vanish.
+Fix the assigned parent masses $x_i$, child laws, target distributions $P_i$ and quotas. At the time of choosing the order, no sampled grandchild identities may be used. If a set $J$ of siblings precedes child $i$, the remaining mass is $m_J=1-\sum_{j\in J}x_j$. The probability of reaching the branch is $m_J$. The success probability passed to its child is $x_i/m_J$. At zero remainder all later contributions vanish.
 
 Let $C_i(H)$ be the probability that the child draft set lies inside $H$. The best contribution to the next depth is
 
 $$
-V_i(m)=\min_H\{m[1-C_i(H)]+x_iP_i(H)\}.
+V_i(m,x_i)=\min_H\{m[1-C_i(H)]+x_iP_i(H)\}.
 $$
 
-A leaf contributes zero. For one draft, $V_i(m)=\sum_h\min(mq_{ih},x_iP_{ih})$. For CPS, the prefix order is unchanged by scaling the target, so a child can store the affine lines once.
+A leaf contributes zero. For one draft, $V_i(m,x_i)=\sum_h\min(mq_{ih},x_iP_{ih})$. For CPS, the prefix order is unchanged by scaling the target, so a child can store the affine lines once.
 
 **Conditioning.** Each minimum of affine functions is jointly concave in $(m,x_i)$. For a fixed order, $m$ is affine in the earlier masses. Averaging out the auxiliary interval draws therefore preserves current expected hits and weakly increases attainable expected next-depth hits by Jensen's inequality. This uses fresh independent child draws and one-step optimal child verification. It gives no bound on later depths or elapsed time.
 
+
+### Equality and strict improvement
+
+In a finite vocabulary, choose a minimizing set $H$ in Eq. (11) at the mean input to a child. Evaluated at each random input, the affine objective for that same set bounds the child optimum from above. The expected difference equals the Jensen gap. It is zero exactly when a common minimizing set works for every draw of positive probability. The test applies separately to each child.
+
+For a single proposal this reduces to a sign check on $m_i q_h-x_i P_i(h)$ for each token $h$. A strictly positive gain requires and is implied by both signs occurring for some token. Ties alone do not suffice. See Appendix A.5 and the [exact test](../checks/common_minimizer.py).
 
 ### Three-token example
 
 Use equal draft weights, target probabilities $(1,2,3)/6$ and $k=2$. In the order $(1,2)$, $(1,3)$, $(2,3)$ the two probabilities are respectively $(5,11)/16$, $(3,13)/16$, $(5,11)/16$. Averaging the three rows restores the target.
 
-For the observed pair $(1,3)$, let $a$ be the first branch mass. Its child proposes one token with distribution $(1/4,3/4)$, against target $(1,0)$. The other child always succeeds. The next-depth hit probability is $\min(a,1/4)+1-a$. Drawing an interval sets $a=1/2$ with probability $3/8$ and zero otherwise, giving $29/32$ in expectation. Integration passes $a=3/16$ and gives one. The [executable example](../examples/three_tokens.py) uses zero-based token IDs.
+For the observed pair $(1,3)$, visit branch 1 before branch 3 and let $a$ be the first branch mass. Its child proposes one token with distribution $(1/4,3/4)$, against target $(1,0)$. The other child always succeeds. The next-depth hit probability is $\min(a,1/4)+1-a$. Drawing an interval sets $a=1/2$ with probability $3/8$ and zero otherwise, giving $29/32$ in expectation. Integration passes $a=3/16$ and gives one. The [executable example](../examples/three_tokens.py) uses zero-based token IDs.
+
+
+Changing the order changes which capacity binds. If branch 3 is visited first, the remaining mass at branch 1 is $m_1=a$. Its contribution is then $a/4$, and both interval policies give $55/64$. The [rational check](../checks/strict_gain.py) evaluates both orders directly from the set objective.

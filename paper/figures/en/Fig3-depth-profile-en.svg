@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="486" height="158" viewBox="0 0 486 158">
+<text x="30" y="10" font-family="Arial" text-anchor="start" font-size="8.8" font-weight="bold" font-style="normal" fill="#192B40">Probability of reaching depth d</text>
+<line x1="29" y1="119.0" x2="238" y2="119.0" stroke="#BBC5D0" stroke-width="0.6" stroke-dasharray="none"/>
+<text x="24" y="122.0" font-family="Arial" text-anchor="end" font-size="8.6" font-weight="normal" font-style="normal" fill="#45586C">0.4</text>
+<line x1="29" y1="86.20000000000002" x2="238" y2="86.20000000000002" stroke="#BBC5D0" stroke-width="0.6" stroke-dasharray="none"/>
+<text x="24" y="89.20000000000002" font-family="Arial" text-anchor="end" font-size="8.6" font-weight="normal" font-style="normal" fill="#45586C">0.6</text>
+<line x1="29" y1="53.39999999999999" x2="238" y2="53.39999999999999" stroke="#BBC5D0" stroke-width="0.6" stroke-dasharray="none"/>
+<text x="24" y="56.39999999999999" font-family="Arial" text-anchor="end" font-size="8.6" font-weight="normal" font-style="normal" fill="#45586C">0.8</text>
+<line x1="29" y1="20.60000000000001" x2="238" y2="20.60000000000001" stroke="#BBC5D0" stroke-width="0.6" stroke-dasharray="none"/>
+<text x="24" y="23.60000000000001" font-family="Arial" text-anchor="end" font-size="8.6" font-weight="normal" font-style="normal" fill="#45586C">1.0</text>
+<text x="34" y="132" font-family="Arial" text-anchor="middle" font-size="8.6" font-weight="normal" font-style="normal" fill="#192B40">1</text>
+<text x="84" y="132" font-family="Arial" text-anchor="middle" font-size="8.6" font-weight="normal" font-style="normal" fill="#192B40">2</text>
+<text x="134" y="132" font-family="Arial" text-anchor="middle" font-size="8.6" font-weight="normal" font-style="normal" fill="#192B40">3</text>
+<text x="184" y="132" font-family="Arial" text-anchor="middle" font-size="8.6" font-weight="normal" font-style="normal" fill="#192B40">4</text>
+<text x="234" y="132" font-family="Arial" text-anchor="middle" font-size="8.6" font-weight="normal" font-style="normal" fill="#192B40">5</text>
+<text x="134" y="150" font-family="Arial" text-anchor="middle" font-size="9" font-weight="normal" font-style="normal" fill="#45586C">Draft depth d</text>
+<line x1="34" y1="39.17812500000001" x2="84" y2="58.503645888" stroke="#836332" stroke-width="1" stroke-dasharray="5 2 1 2"/>
+<line x1="84" y1="58.503645888" x2="134" y2="78.896875" stroke="#836332" stroke-width="1" stroke-dasharray="5 2 1 2"/>
+<line x1="134" y1="78.896875" x2="184" y2="92.510156168" stroke="#836332" stroke-width="1" stroke-dasharray="5 2 1 2"/>
+<line x1="184" y1="92.510156168" x2="234" y2="107.35130205600001" stroke="#836332" stroke-width="1" stroke-dasharray="5 2 1 2"/>
+<line x1="31.55" y1="36.728125000000006" x2="36.45" y2="41.62812500000001" stroke="#836332" stroke-width="1.15" stroke-dasharray="none"/>
+<line x1="31.55" y1="41.62812500000001" x2="36.45" y2="36.728125000000006" stroke="#836332" stroke-width="1.15" stroke-dasharray="none"/>
+<line x1="81.55" y1="56.053645888" x2="86.45" y2="60.953645888000004" stroke="#836332" stroke-width="1.15" stroke-dasharray="none"/>
+<line x1="81.55" y1="60.953645888000004" x2="86.45" y2="56.053645888" stroke="#836332" stroke-width="1.15" stroke-dasharray="none"/>
+<line x1="131.55" y1="76.44687499999999" x2="136.45" y2="81.346875" stroke="#836332" stroke-width="1.15" stroke-dasharray="none"/>
+<line x1="131.55" y1="81.346875" x2="136.45" y2="76.44687499999999" stroke="#836332" stroke-width="1.15" stroke-dasharray="none"/>
+<line x1="181.55" y1="90.06015616799999" x2="186.45" y2="94.960156168" stroke="#836332" stroke-width="1.15" stroke-dasharray="none"/>
+<line x1="181.55" y1="94.960156168" x2="186.45" y2="90.06015616799999" stroke="#836332" stroke-width="1.15" stroke-dasharray="none"/>
+<line x1="231.55" y1="104.901302056" x2="236.45" y2="109.80130205600001" stroke="#836332" stroke-width="1.15" stroke-dasharray="none"/>
+<line x1="231.55" y1="109.80130205600001" x2="236.45" y2="104.901302056" stroke="#836332" stroke-width="1.15" stroke-dasharray="none"/>
+<line x1="238" y1="107.35130205600001" x2="255" y2="116" stroke="#836332" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="258" y="119" font-family="Arial" text-anchor="start" font-size="8.7" font-weight="normal" font-style="normal" fill="#836332">RRSw</text>
+<line x1="34" y1="35.33437500000001" x2="84" y2="53.48541661200001" stroke="#536575" stroke-width="1" stroke-dasharray="2 2"/>
+<line x1="84" y1="53.48541661200001" x2="134" y2="73.718489556" stroke="#536575" stroke-width="1" stroke-dasharray="2 2"/>
+<line x1="134" y1="73.718489556" x2="184" y2="87.06484383200001" stroke="#536575" stroke-width="1" stroke-dasharray="2 2"/>
+<line x1="184" y1="87.06484383200001" x2="234" y2="106.97760411200001" stroke="#536575" stroke-width="1" stroke-dasharray="2 2"/>
+<polygon points="34,31.884375000000006 36.45,35.33437500000001 34,38.78437500000001 31.55,35.33437500000001" fill="#FFFFFF" stroke="#536575" stroke-width="0.95"/>
+<polygon points="84,50.035416612000006 86.45,53.48541661200001 84,56.93541661200001 81.55,53.48541661200001" fill="#FFFFFF" stroke="#536575" stroke-width="0.95"/>
+<polygon points="134,70.26848955599999 136.45,73.718489556 134,77.168489556 131.55,73.718489556" fill="#FFFFFF" stroke="#536575" stroke-width="0.95"/>
+<polygon points="184,83.614843832 186.45,87.06484383200001 184,90.51484383200001 181.55,87.06484383200001" fill="#FFFFFF" stroke="#536575" stroke-width="0.95"/>
+<polygon points="234,103.527604112 236.45,106.97760411200001 234,110.42760411200001 231.55,106.97760411200001" fill="#FFFFFF" stroke="#536575" stroke-width="0.95"/>
+<line x1="238" y1="106.97760411200001" x2="255" y2="99" stroke="#536575" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="258" y="102" font-family="Arial" text-anchor="start" font-size="8.7" font-weight="normal" font-style="normal" fill="#536575">Greedy</text>
+<line x1="34" y1="38.32395838800001" x2="84" y2="54.87343750000001" stroke="#755084" stroke-width="1" stroke-dasharray="5 2"/>
+<line x1="84" y1="54.87343750000001" x2="134" y2="72.597395888" stroke="#755084" stroke-width="1" stroke-dasharray="5 2"/>
+<line x1="134" y1="72.597395888" x2="184" y2="84.182031168" stroke="#755084" stroke-width="1" stroke-dasharray="5 2"/>
+<line x1="184" y1="84.182031168" x2="234" y2="98.542708388" stroke="#755084" stroke-width="1" stroke-dasharray="5 2"/>
+<polygon points="34,35.373958388000005 36.800000000000004,40.77395838800001 31.2,40.77395838800001" fill="#FFFFFF" stroke="#755084" stroke-width="0.95"/>
+<polygon points="84,51.923437500000006 86.8,57.32343750000001 81.2,57.32343750000001" fill="#FFFFFF" stroke="#755084" stroke-width="0.95"/>
+<polygon points="134,69.64739588799999 136.79999999999998,75.047395888 131.20000000000002,75.047395888" fill="#FFFFFF" stroke="#755084" stroke-width="0.95"/>
+<polygon points="184,81.23203116799999 186.79999999999998,86.632031168 181.20000000000002,86.632031168" fill="#FFFFFF" stroke="#755084" stroke-width="0.95"/>
+<polygon points="234,95.59270838799999 236.79999999999998,100.992708388 231.20000000000002,100.992708388" fill="#FFFFFF" stroke="#755084" stroke-width="0.95"/>
+<line x1="238" y1="98.542708388" x2="255" y2="82" stroke="#755084" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="258" y="85" font-family="Arial" text-anchor="start" font-size="8.7" font-weight="normal" font-style="normal" fill="#755084">Traversal</text>
+<line x1="34" y1="34.80052088800001" x2="84" y2="50.38906250000001" stroke="#B9471D" stroke-width="1.6" stroke-dasharray="none"/>
+<line x1="84" y1="50.38906250000001" x2="134" y2="65.870833388" stroke="#B9471D" stroke-width="1.6" stroke-dasharray="none"/>
+<line x1="134" y1="65.870833388" x2="184" y2="77.562239556" stroke="#B9471D" stroke-width="1.6" stroke-dasharray="none"/>
+<line x1="184" y1="77.562239556" x2="234" y2="90.42812500000001" stroke="#B9471D" stroke-width="1.6" stroke-dasharray="none"/>
+<rect x="31.55" y="32.350520888000005" width="4.9" height="4.9" fill="#FFFFFF" stroke="#B9471D" stroke-width="1.1"/>
+<rect x="81.55" y="47.939062500000006" width="4.9" height="4.9" fill="#FFFFFF" stroke="#B9471D" stroke-width="1.1"/>
+<rect x="131.55" y="63.42083338799999" width="4.9" height="4.9" fill="#FFFFFF" stroke="#B9471D" stroke-width="1.1"/>
+<rect x="181.55" y="75.11223955599999" width="4.9" height="4.9" fill="#FFFFFF" stroke="#B9471D" stroke-width="1.1"/>
+<rect x="231.55" y="87.978125" width="4.9" height="4.9" fill="#FFFFFF" stroke="#B9471D" stroke-width="1.1"/>
+<line x1="238" y1="90.42812500000001" x2="255" y2="65" stroke="#B9471D" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="258" y="68" font-family="Arial" text-anchor="start" font-size="8.7" font-weight="bold" font-style="normal" fill="#B9471D">UniVer</text>
+<line x1="34" y1="32.077864555999994" x2="84" y2="44.463281167999995" stroke="#19549C" stroke-width="1.6" stroke-dasharray="none"/>
+<line x1="84" y1="44.463281167999995" x2="134" y2="59.3578125" stroke="#19549C" stroke-width="1.6" stroke-dasharray="none"/>
+<line x1="134" y1="59.3578125" x2="184" y2="70.034895888" stroke="#19549C" stroke-width="1.6" stroke-dasharray="none"/>
+<line x1="184" y1="70.034895888" x2="234" y2="83.7015625" stroke="#19549C" stroke-width="1.6" stroke-dasharray="none"/>
+<circle cx="34" cy="32.077864555999994" r="2.45" fill="#19549C" stroke="#FFFFFF" stroke-width="0.65"/>
+<circle cx="84" cy="44.463281167999995" r="2.45" fill="#19549C" stroke="#FFFFFF" stroke-width="0.65"/>
+<circle cx="134" cy="59.3578125" r="2.45" fill="#19549C" stroke="#FFFFFF" stroke-width="0.65"/>
+<circle cx="184" cy="70.034895888" r="2.45" fill="#19549C" stroke="#FFFFFF" stroke-width="0.65"/>
+<circle cx="234" cy="83.7015625" r="2.45" fill="#19549C" stroke="#FFFFFF" stroke-width="0.65"/>
+<line x1="238" y1="83.7015625" x2="255" y2="48" stroke="#19549C" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="258" y="51" font-family="Arial" text-anchor="start" font-size="8.7" font-weight="bold" font-style="normal" fill="#19549C">PI</text>
+<line x1="307" y1="4" x2="307" y2="154" stroke="#BBC5D0" stroke-width="0.7" stroke-dasharray="none"/>
+<text x="316" y="10" font-family="Arial" text-anchor="start" font-size="8.5" font-weight="bold" font-style="normal" fill="#192B40">Depth</text>
+<text x="415" y="10" font-family="Arial" text-anchor="middle" font-size="8.45" font-weight="bold" font-style="normal" fill="#192B40">PI gain over UniVer (pp)</text>
+<rect x="312" y="81" width="173" height="40" fill="#EFF4FB" stroke="none" stroke-width="0.65"/>
+<text x="331" y="33.0" font-family="Arial" text-anchor="end" font-size="8.6" font-weight="normal" font-style="normal" fill="#192B40">1</text>
+<rect x="344" y="24.7" width="35.693360450000114" height="10.6" fill="#83A5CD" stroke="none" stroke-width="0.65"/>
+<text x="383.6933604500001" y="33.0" font-family="Arial" text-anchor="start" font-size="8.5" font-weight="normal" font-style="normal" fill="#192B40">+1.66</text>
+<text x="331" y="52.8" font-family="Arial" text-anchor="end" font-size="8.6" font-weight="normal" font-style="normal" fill="#192B40">2</text>
+<rect x="344" y="44.5" width="77.68554795000011" height="10.6" fill="#83A5CD" stroke="none" stroke-width="0.65"/>
+<text x="425.6855479500001" y="52.8" font-family="Arial" text-anchor="start" font-size="8.5" font-weight="normal" font-style="normal" fill="#192B40">+3.61</text>
+<text x="331" y="72.6" font-family="Arial" text-anchor="end" font-size="8.6" font-weight="normal" font-style="normal" fill="#192B40">3</text>
+<rect x="344" y="64.3" width="85.38411529999996" height="10.6" fill="#83A5CD" stroke="none" stroke-width="0.65"/>
+<text x="433.38411529999996" y="72.6" font-family="Arial" text-anchor="start" font-size="8.5" font-weight="normal" font-style="normal" fill="#192B40">+3.97</text>
+<text x="331" y="92.4" font-family="Arial" text-anchor="end" font-size="8.6" font-weight="normal" font-style="normal" fill="#192B40">4</text>
+<rect x="344" y="84.10000000000001" width="98.68163954999989" height="10.6" fill="#19549C" stroke="none" stroke-width="0.65"/>
+<text x="446.6816395499999" y="92.4" font-family="Arial" text-anchor="start" font-size="8.5" font-weight="normal" font-style="normal" fill="#192B40">+4.59</text>
+<text x="331" y="112.2" font-family="Arial" text-anchor="end" font-size="8.6" font-weight="normal" font-style="normal" fill="#192B40">5</text>
+<rect x="344" y="103.9" width="88.18359375" height="10.6" fill="#19549C" stroke="none" stroke-width="0.65"/>
+<text x="436.18359375" y="112.2" font-family="Arial" text-anchor="start" font-size="8.5" font-weight="normal" font-style="normal" fill="#192B40">+4.10</text>
+<line x1="344" y1="21" x2="344" y2="118" stroke="#45586C" stroke-width="0.7" stroke-dasharray="none"/>
+<text x="401" y="135" font-family="Arial" text-anchor="middle" font-size="8.5" font-weight="normal" font-style="normal" fill="#45586C">Depths 4 and 5 account for</text>
+<text x="401" y="149" font-family="Arial" text-anchor="middle" font-size="9" font-weight="bold" font-style="normal" fill="#19549C">48.5% of the extra tokens</text>
+</svg>

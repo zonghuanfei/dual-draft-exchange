@@ -1,26 +1,28 @@
 # Dual Draft Exchange
 
-**Conditional path allocation for multi-draft speculative decoding**
+**Conditional Path Allocation for Multi-Draft Speculative Decoding**
 
-Huanfei Zong (宗焕斐) · [MIT code license](LICENSE) · [Citation](CITATION.cff)
-
-**[Read the manuscript (PDF, Chinese)](paper/PI-zh.pdf)**
-
-多候选投机解码的条件路径分配与跨层验证 — 宗焕斐
+[English preprint](paper/PI-en.pdf) · [中文预印本](paper/PI-zh.pdf) · [Figures](paper/README.md) · [MIT code license](LICENSE) · [Software citation](CITATION.cff)
 
 A draft model proposes distinct tokens. The verifier needs the probability of accepting each token in **the observed set**. For a product-weight set law (conditional Poisson sampling, CPS), PI obtains that row from a weighted path. It passes conditional means to the next level of the draft tree.
 
 [Derivation](docs/method.md) · [Experiments and data](docs/experiments.md) · [NumPy reference](dual_draft/path.py) · [CUDA implementation](benchmarks/cuda/verify.cu)
 
-## Rebuild the tables
+![For the pair {1, 3}, the first child can use at most one quarter of the incoming probability. Passing the conditional mean increases the next-depth hit probability from 29/32 to 1.](paper/figures/en/Fig1-conditional-averaging-en.svg)
+
+In Section 4.3, visiting branch 1 first gives a strict gain at the next depth. Reversing the order gives the same result for both policies. These probabilities condition on a particular pair and order. They do not measure decoding speed.
+
+## Reproduce the results
 
 From this directory, with Python 3.10 or newer, run
 
 ~~~sh
 python reproduce.py
+python checks/strict_gain.py
+python checks/common_minimizer.py
 ~~~
 
-The command uses the standard library. It reads the included counters, verifies the matched runs and writes the tables and depth curves under `work/tables/`. No network, weights or GPU are needed. For the numerical tests, including the independent linear programs, run
+These commands use the standard library. The first writes the four tables and depth profiles under `work/tables/`. The other two check Section 4.3 and the equality condition in Appendix A.5 using exact fractions. No network, weights or GPU are needed. For the numerical tests, including the independent linear programs, run
 
 ~~~sh
 python -m pip install ".[check]"
@@ -62,4 +64,4 @@ Table 1 uses the same depth-three, 15-position budget and the same forward path 
 
 Measurements use an RTX 4070 Laptop GPU and separately renormalized top-32 distributions. They compare complete proposal and verification methods. The matched CPS controls in Table 2 isolate allocation. The five temperature and topology settings in Table 3 include a low-temperature case where PI trails UniVer in yield. See [protocol and replay](docs/experiments.md) for all four tables.
 
-The installable package exposes the verifier in `dual_draft`. The repository also includes research data, checks and optional device code. This release changes the Python interface to focus on multi-draft verification.
+The installable package exposes the verifier in `dual_draft`. The repository also includes research data, checks and optional device code. Version 0.6.0 adds the bilingual preprints, vector figures and exact checks. The verifier, public API and benchmark observations are unchanged from v0.5.0.
